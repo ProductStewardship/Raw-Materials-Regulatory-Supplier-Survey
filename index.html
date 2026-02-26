@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Raw Materials Regulatory Supplier Survey — AGC Vinythai</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1F3864; --blue:#2E75B6; --blue-lt:#DEEAF1; --blue-mid:#c5ddf0;
+  --green:#375623; --green-lt:#E2EFDA;
+  --red:#C00000; --red-lt:#FCE4D6;
+  --amber:#B45309; --amber-lt:#FEF3C7;
+  --bg:#F0F4F8; --surface:#fff; --border:#CBD5E0; --muted:#64748B;
+  --text:#1A2332; --input:#FAFBFD;
+  --r:8px; --shadow:0 1px 3px rgba(0,0,0,.07),0 4px 14px rgba(0,0,0,.05);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text);font-size:13.5px;line-height:1.6}
+
+/* topbar */
+.topbar{background:var(--navy);color:#fff;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.topbar-brand{font-size:13px;font-weight:600;letter-spacing:.02em}
+.topbar-right{font-family:'IBM Plex Mono',monospace;font-size:11px;opacity:.7}
+
+/* tabs */
+.tabs-wrap{background:#fff;border-bottom:2px solid var(--border);position:sticky;top:50px;z-index:190;overflow-x:auto}
+.tabs{display:flex;min-width:max-content}
+.tab{padding:11px 18px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;user-select:none}
+.tab:hover{color:var(--blue);background:#f8fafc}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue);background:#f0f6fc}
+
+/* page layout */
+.page{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+
+/* panels */
+.panel{display:none;animation:fadeUp .3s ease}
+.panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* card */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
+.card-hdr{background:var(--navy);padding:13px 20px;display:flex;align-items:center;gap:10px}
+.card-hdr h2{font-size:14px;font-weight:600;color:#fff}
+.badge{background:rgba(255,255,255,.18);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.card-body{padding:20px}
+
+/* fields */
+.fg{display:grid;gap:13px;margin-bottom:14px}
+.fg.c2{grid-template-columns:1fr 1fr}
+.fg.c3{grid-template-columns:1fr 1fr 1fr}
+.field{display:flex;flex-direction:column;gap:5px}
+label{font-size:12px;font-weight:600;color:var(--text)}
+.req{color:var(--red);font-size:11px}
+input[type=text],input[type=email],input[type=number],input[type=date],select,textarea{
+  width:100%;padding:8px 11px;border:1.5px solid var(--border);border-radius:6px;
+  background:var(--input);font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:var(--text);
+  transition:border-color .18s,box-shadow .18s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(46,117,182,.12);background:#fff}
+input.err,select.err,textarea.err{border-color:var(--red)!important;box-shadow:0 0 0 3px rgba(192,0,0,.1)!important}
+textarea{resize:vertical;min-height:70px}
+
+/* callout */
+.callout{border-radius:7px;padding:11px 15px;font-size:12px;line-height:1.65;margin-bottom:14px;display:flex;gap:9px;align-items:flex-start}
+.callout.blue{background:var(--blue-lt);border-left:3px solid var(--blue);color:#1a3a5c}
+.callout.amber{background:var(--amber-lt);border-left:3px solid #D97706;color:#78350F}
+.callout.green{background:var(--green-lt);border-left:3px solid var(--green);color:var(--green)}
+.callout.red{background:var(--red-lt);border-left:3px solid var(--red);color:var(--red)}
+.ci{font-size:14px;flex-shrink:0;margin-top:1px}
+
+/* purpose box */
+.purpose-box{background:linear-gradient(135deg,var(--navy) 0%,#2c4f8a 100%);border-radius:12px;padding:36px 40px;color:#fff;margin-bottom:22px}
+.purpose-box h1{font-size:22px;font-weight:700;margin-bottom:8px}
+.purpose-box p{font-size:13px;opacity:.85;line-height:1.75;max-width:700px}
+.purpose-meta{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
+.pm-item label{font-size:10px;opacity:.6;text-transform:uppercase;letter-spacing:.07em}
+.pm-item .val{font-size:13px;font-weight:600}
+.purpose-letter{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:20px 24px;font-size:12.5px;line-height:1.8;margin-top:16px}
+.doc-list{margin-top:10px;padding-left:0;list-style:none}
+.doc-list li{padding:3px 0;font-size:12px;opacity:.85}
+.doc-list li::before{content:"• ";opacity:.6}
+
+/* chemical table */
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{background:var(--navy);color:#fff;padding:9px 10px;text-align:left;white-space:nowrap;font-size:11px}
+.tbl td{padding:5px 6px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl tr:nth-child(even) td{background:#FAFBFC}
+.row-num{background:var(--blue-lt)!important;color:var(--navy);font-weight:700;text-align:center;width:32px;font-size:11px}
+.tbl input{font-size:12px;padding:5px 8px}
+.tbl select{font-size:11px;padding:3px 4px}
+.tbl-wrap{overflow-x:auto}
+
+/* inventory table */
+.inv-tbl th{font-size:9.5px;padding:7px 5px;text-align:center}
+.inv-tbl th:first-child{text-align:left;min-width:28px}
+.inv-tbl td{text-align:center;padding:5px 3px}
+.inv-tbl select{width:80px;font-size:10px;padding:3px 2px}
+.inv-tbl td:first-child{background:var(--blue-lt)!important;color:var(--navy);font-weight:700;font-size:11px}
+
+/* sub-section header */
+.sub-hdr{background:var(--blue);color:#fff;font-size:12px;font-weight:600;padding:7px 12px;margin:14px -20px 12px;}
+
+/* guidance */
+.guide-section{margin-bottom:18px}
+.guide-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--blue);color:#fff;border-radius:50%;font-size:11px;font-weight:700;flex-shrink:0;margin-right:10px}
+.guide-title{font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;margin-bottom:8px}
+.guide-body{font-size:12.5px;line-height:1.75;color:#2d3748;padding-left:36px}
+.guide-body ol{padding-left:16px;margin-top:6px}
+.guide-body li{margin-bottom:4px}
+
+/* certificate / radio */
+.cert-box{background:var(--blue-lt);border:1.5px solid var(--blue);border-radius:8px;padding:18px;font-size:12.5px;line-height:1.75;color:#1a3a5c;margin-bottom:16px}
+.radio-opt{display:flex;gap:12px;padding:11px 15px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;margin-bottom:9px}
+.radio-opt:hover{border-color:var(--blue);background:var(--blue-lt)}
+.radio-opt.selected{border-color:var(--blue);background:var(--blue-lt)}
+.radio-opt input[type=radio]{flex-shrink:0;margin-top:2px;accent-color:var(--blue);width:15px;height:15px}
+.radio-opt label{cursor:pointer;font-size:12.5px;line-height:1.6}
+.footnotes{font-size:11px;color:var(--muted);line-height:1.7;margin-top:14px;padding:12px;background:#f8fafc;border-radius:6px;border:1px solid var(--border)}
+
+/* restricted sub table */
+.rest-group-hdr td{background:var(--blue)!important;color:#fff;font-weight:700;font-size:11.5px;padding:8px 10px}
+.rest-sub-name{font-size:11.5px;line-height:1.4}
+.rest-cas{font-size:10px;color:var(--muted);font-family:'IBM Plex Mono',monospace}
+.rest-tbl th:last-child,.rest-tbl td:last-child{text-align:center;width:110px}
+
+/* allergen table */
+.al-tbl th{font-size:11px;padding:8px 10px}
+.al-tbl th:first-child{text-align:left}
+.al-tbl td{padding:6px 10px;border-bottom:1px solid var(--border)}
+.al-tbl td:not(:first-child){text-align:center}
+.al-tbl select{width:85px;font-size:11px;padding:4px 5px}
+
+/* regulations */
+.reg-group-hdr td{background:var(--blue)!important;color:#fff;font-weight:700;font-size:12px;padding:8px 12px}
+.reg-tbl th{font-size:11px;padding:8px 10px}
+.reg-tbl td{padding:7px 10px;border-bottom:1px solid var(--border);font-size:11.5px}
+.reg-tbl td:nth-child(3){text-align:center}
+.reg-tbl select{width:100px;font-size:11px;padding:4px 5px}
+.reg-tbl input[type=text]{width:110px;font-size:11px;padding:4px 6px}
+
+/* appendix */
+.app-tbl th{font-size:11px;padding:8px 8px}
+.app-tbl td{padding:5px 8px;border-bottom:1px solid var(--border);font-size:11.5px;vertical-align:middle}
+.app-tbl td:nth-child(1){text-align:center;font-weight:700;color:var(--navy);width:42px}
+.app-tbl td:nth-child(3){font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);max-width:140px}
+.app-tbl td:nth-child(4){max-width:260px;font-size:10.5px;color:#4a5568}
+.app-tbl td:nth-child(5){font-size:10.5px;color:var(--amber);font-weight:500;white-space:nowrap}
+.app-tbl td:nth-child(6),.app-tbl td:nth-child(7){text-align:center;width:90px}
+.app-tbl select{width:80px;font-size:10px;padding:3px 3px}
+.app-tbl input[type=number]{width:78px;font-size:10px;padding:3px 5px}
+.app-search{width:100%;padding:9px 13px;border:1.5px solid var(--border);border-radius:6px;font-size:13px;margin-bottom:14px;outline:none}
+.app-search:focus{border-color:var(--blue)}
+
+/* nav */
+.nav-bar{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:7px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:#1e5a96;transform:translateY(-1px);box-shadow:0 4px 12px rgba(46,117,182,.3)}
+.btn-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--border)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn-success{background:var(--green);color:#fff}
+.btn-success:hover{background:#2a4119;transform:translateY(-1px)}
+.btn-lg{padding:12px 28px;font-size:14px}
+
+/* checkbox */
+.chk-wrap{display:flex;gap:10px;align-items:flex-start;padding:12px 15px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;margin-bottom:9px;transition:all .2s}
+.chk-wrap:hover{border-color:var(--blue);background:var(--blue-lt)}
+.chk-wrap input{flex-shrink:0;margin-top:2px;accent-color:var(--blue);width:15px;height:15px}
+.chk-wrap label{font-size:12.5px;cursor:pointer;line-height:1.55}
+
+/* success */
+#success-screen{display:none;text-align:center;padding:60px 40px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);animation:fadeUp .5s ease}
+.suc-icon{font-size:60px;margin-bottom:16px}
+.suc-title{font-size:22px;font-weight:700;color:var(--green);margin-bottom:8px}
+.suc-ref{font-family:'IBM Plex Mono',monospace;font-size:17px;color:var(--blue);background:var(--blue-lt);display:inline-block;padding:7px 18px;border-radius:7px;margin-bottom:18px}
+.suc-sub{font-size:13px;color:var(--muted);max-width:460px;margin:0 auto 20px;line-height:1.75}
+
+@media(max-width:640px){
+  .fg.c2,.fg.c3{grid-template-columns:1fr}
+  .purpose-box{padding:24px 20px}
+  .purpose-box h1{font-size:18px}
+  .purpose-meta{gap:16px}
+  .tabs .tab{padding:9px 12px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">🧪 AGC Vinythai — Raw Materials Regulatory Supplier Survey 2026</div>
+  <div class="topbar-right">pimpattra.yung@agc.com</div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs" id="tabBar">
+    <div class="tab active" onclick="showTab(0)">1. Purpose</div>
+    <div class="tab" onclick="showTab(1)">2. Product Info</div>
+    <div class="tab" onclick="showTab(2)">3. Chem Inventories</div>
+    <div class="tab" onclick="showTab(3)">4. Guidance</div>
+    <div class="tab" onclick="showTab(4)">5. Restricted Sub.</div>
+    <div class="tab" onclick="showTab(5)">6. Allergen</div>
+    <div class="tab" onclick="showTab(6)">7. Other Regs</div>
+    <div class="tab" onclick="showTab(7)">8. Appendix I</div>
+  </div>
+</div>
+
+<div class="page">
+<form id="mainForm" novalidate>
+
+<!-- ════════════════════════════════════════════════════════
+     TAB 1: PURPOSE
+════════════════════════════════════════════════════════ -->
+<div class="panel active" id="tab-0">
+  <div class="purpose-box">
+    <div style="font-size:11px;opacity:.6;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">Raw Materials Regulatory Supplier Survey — 2026</div>
+    <h1>Introduction &amp; Instructions</h1>
+    <p>In order to supply products which confirm to our customer's requirements, we require that the materials we purchase comply with EU, US FDA, and National regulations.</p>
+    <div class="purpose-meta">
+      <div class="pm-item"><label>Deadline</label><div class="val">31 March 2026</div></div>
+      <div class="pm-item"><label>Contact</label><div class="val">pimpattra.yung@agc.com</div></div>
+      <div class="pm-item"><label>Est. Time</label><div class="val">25–40 min</div></div>
+      <div class="pm-item"><label>Form Rev.</label><div class="val">R.05 — 2026</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><div class="badge">📋</div><h2>Dear Supplier</h2></div>
+    <div class="card-body">
+      <p style="font-size:13px;line-height:1.8;margin-bottom:14px">In order to clearly identify all components of the material, we request our supplier to provide us <strong>"Raw Materials Regulatory Supplier Survey"</strong> of all materials supplied to us every year or if there is any change in the production or formulation of the products.</p>
+      <p style="font-size:13px;line-height:1.8;margin-bottom:14px">We request a <strong>"Raw Materials Regulatory Supplier Survey"</strong> for each grade of materials supplied to AGC Vinythai Company Limited. All products and materials supplied to AGC Vinythai Company Limited must comply with the relevant <strong>EU, US FDA, and National regulations</strong>.</p>
+      <div class="callout amber">
+        <span class="ci">📎</span>
+        <div>
+          <strong>Please also provide the following documents:</strong>
+          <ul class="doc-list" style="color:inherit;margin-top:6px">
+            <li>Safety Data Sheet (SDS) — GHS Revision 7, not updated more than 3 years prior to this request</li>
+            <li>Certified Technical Data Sheet</li>
+            <li>ISO 9001 Certificate</li>
+            <li>ISO 14001 or similar certificate (if available)</li>
+            <li>Food contact statement or Product regulation declaration</li>
+            <li>Certificate Standard — Food fraud / Food defense (e.g. GHP/HACCP, Halal, Kosher)</li>
+            <li>Product safety and environmental sustainability policy or company commitment</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout blue">
+        <span class="ci">ℹ️</span>
+        <div style="font-size:12px;line-height:1.75">By delivering the "Raw Materials Regulatory Supplier Survey" to us, you represent that the information provided is <strong>complete and correct</strong> and is provided in good faith, forming the basis of the material specification supplied to AGC Vinythai Company Limited. You acknowledge that AGC Vinythai Company Limited relies on this information and <strong>you agree to indemnify AGC Vinythai</strong> against any loss or expenses as a consequence of any information being incomplete or incorrect.</div>
+      </div>
+      <p style="font-size:13px;line-height:1.8">If you have any questions about completing the questionnaire, please do not hesitate to contact us.<br><br>
+      <strong>Best regards,<br>Product Stewardship Team<br>AGC Vinythai Company Limited</strong></p>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <span></span>
+    <button type="button" class="btn btn-primary" onclick="showTab(1)">Next: Product Info →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     TAB 2: PRODUCT INFO
+════════════════════════════════════════════════════════ -->
+<div class="panel" id="tab-1">
+  <div class="card">
+    <div class="card-hdr"><div class="badge">2</div><h2>Product Information</h2></div>
+    <div class="card-body">
+      <div class="fg" style="margin-bottom:14px">
+        <div class="field"><label>DATE <span class="req">*</span></label>
+          <input type="date" name="date" id="f_date" required></div>
+      </div>
+
+      <div class="sub-hdr">1. Product Information</div>
+      <div class="fg c2">
+        <div class="field" style="grid-column:1/-1"><label>Company Name <span class="req">*</span></label>
+          <input type="text" name="company_name" id="f_company" placeholder="Company Name" required></div>
+      </div>
+      <div class="fg" style="margin-top:10px">
+        <div class="field"><label>Address <span class="req">*</span></label>
+          <textarea name="address" id="f_addr" placeholder="Full company address" required></textarea></div>
+      </div>
+      <div class="fg c2" style="margin-top:10px">
+        <div class="field"><label>Contact Person <span class="req">*</span></label>
+          <input type="text" name="contact_person" id="f_contact" placeholder="Full name" required></div>
+        <div class="field"><label>Position</label>
+          <input type="text" name="position" placeholder="Position/Title"></div>
+      </div>
+      <div class="fg c2" style="margin-top:10px">
+        <div class="field"><label>Contact Phone No. <span class="req">*</span></label>
+          <input type="text" name="phone" id="f_phone" placeholder="+66 2 xxx xxxx" required></div>
+        <div class="field"><label>Fax</label>
+          <input type="text" name="fax" placeholder="Fax number"></div>
+      </div>
+      <div class="fg" style="margin-top:10px">
+        <div class="field"><label>E-mail <span class="req">*</span></label>
+          <input type="email" name="email" id="f_email" placeholder="email@company.com" required></div>
+      </div>
+      <div class="fg c2" style="margin-top:10px">
+        <div class="field"><label>Name of Product <span class="req">*</span></label>
+          <input type="text" name="product_name" id="f_product" placeholder="Product name / grade" required></div>
+        <div class="field"><label>Manufacturer Name</label>
+          <input type="text" name="manufacturer" placeholder="If different from supplier"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><div class="badge">📊</div><h2>Chemical Composition of Product</h2></div>
+    <div class="card-body">
+      <div class="callout blue">
+        <span class="ci">ℹ️</span>
+        <div>
+          <strong>Instructions:</strong>
+          <ol style="margin:6px 0 0 14px;font-size:12px;line-height:1.7">
+            <li>Provide the composition of the product.</li>
+            <li>In case chemical name is not disclosable, provide generic name.</li>
+            <li>In case CAS RN® is not disclosable, describe "Yes" in the CAS field.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+      <table class="tbl" id="chemTable">
+        <thead><tr>
+          <th>No.</th>
+          <th style="min-width:200px">Chemical Name</th>
+          <th style="min-width:130px">CAS RN®</th>
+          <th style="min-width:100px">Quantity (%)</th>
+          <th style="min-width:150px">Remark</th>
+        </tr></thead>
+        <tbody id="chemBody"></tbody>
+        <tfoot><tr>
+          <td colspan="3" style="text-align:right;font-weight:700;font-size:12px;color:var(--navy);padding:8px 10px">Total</td>
+          <td style="padding:8px 6px"><input type="number" id="chemTotal" readonly style="font-weight:700;background:var(--blue-lt);color:var(--navy);width:90px;text-align:right" placeholder="0%"></td>
+          <td></td>
+        </tr></tfoot>
+      </table>
+      </div>
+      <div id="totalWarn" style="display:none;margin-top:8px" class="callout amber">
+        <span class="ci">⚠️</span>
+        <span>Total must equal 100%. Current: <strong id="totalVal">0</strong>%</span>
+      </div>
+      <div class="fg" style="margin-top:14px">
+        <div class="field"><label>Remarks</label>
+          <textarea name="chem_remarks" placeholder="Any additional remarks on chemical composition..."></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <button type="button" class="btn btn-ghost" onclick="showTab(0)">← Back</button>
+    <button type="button" class="btn btn-primary" onclick="nextTab(1)">Next: Chem Inventories →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     TAB 3: CHEMICAL INVENTORIES
+════════════════════════════════════════════════════════ -->
+<div class="panel" id="tab-2">
+  <div class="card">
+    <div class="card-hdr"><div class="badge">3</div><h2>Chemical Inventory Status (Mandatory)</h2></div>
+    <div class="card-body">
+      <div class="callout blue">
+        <span class="ci">ℹ️</span>
+        <div style="font-size:12px;line-height:1.7">
+          <ol style="margin:4px 0 0 14px">
+            <li>In case the chemical composition of the product in the above section is not disclosed, filling out the following table is required.</li>
+            <li>Provide the information on inventory status of all components in each jurisdiction in the upper cells of the table.</li>
+            <li>Fill in the lower cells of the table:
+              <br>① If the chemical substance is listed in the confidential part of the inventory, provide the accession number or equivalent.
+              <br>② Provide EC number for EU and Swiss.
+            </li>
+          </ol>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+      <table class="tbl inv-tbl" id="invTable">
+        <thead><tr>
+          <th>No.</th>
+          <th>USA<br><small>TSCA Inventory</small></th>
+          <th>China<br><small>IECSC</small></th>
+          <th>EU<br><small>EINECS</small></th>
+          <th>Canada<br><small>DSL / NDSL</small></th>
+          <th>Australia<br><small>AICS</small></th>
+          <th>Korea<br><small>KECI</small></th>
+          <th>Philippine<br><small>PICCS</small></th>
+          <th>Switzerland<br><small>EINECS / Original No.</small></th>
+          <th>New Zealand<br><small>NZIoC</small></th>
+          <th>Japan<br><small>ENCS</small></th>
+          <th>Turkey<br><small>KKDIK</small></th>
+          <th>India<br><small>CMSR</small></th>
+          <th>UK<br><small>UK REACH</small></th>
+          <th>Taiwan<br><small>TSCI</small></th>
+        </tr></thead>
+        <tbody id="invBody"></tbody>
+      </table>
+      </div>
+      <div class="fg" style="margin-top:14px">
+        <div class="field"><label>Indicate the reason why chemical substances are not listed (e.g. Not priority substance or Not registration)</label>
+          <textarea name="inv_reason" placeholder="Reason for not listed substances..."></textarea></div>
+      </div>
+      <div class="fg" style="margin-top:10px">
+        <div class="field"><label>Remarks</label>
+          <textarea name="inv_remarks" placeholder="Additional remarks..."></textarea></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button type="button" class="btn btn-ghost" onclick="showTab(1)">← Back</button>
+    <button type="button" class="btn btn-primary" onclick="showTab(3)">Next: Guidance →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     TAB 4: GUIDANCE
+════════════════════════════════════════════════════════ -->
+<div class="panel" id="tab-3">
+  <div class="card">
+    <div class="card-hdr"><div class="badge">4</div><h2>Guidance — Certificate of Investigation regarding Restricted Substances</h2></div>
+    <div class="card-body">
+      <div class="callout blue">
+        <span class="ci">ℹ️</span>
+        <span>Please refer to this guide to investigate whether your raw materials contain any "Restricted Substances" and prepare the certificate.</span>
+      </div>
+
+      <div class="guide-section">
+        <div class="guide-title"><span class="guide-num">1</span>Purpose of Certificate of Investigation</div>
+        <div class="guide-body">
+          <p>We restrict or prohibit the inclusion of "Restricted Substances" in our particular products as shown in the attached sheet. It is significantly important information that you may provide us of the raw materials supplied by your company in order to control Restricted Substances in our products.</p>
+          <p style="margin-top:8px">It would be greatly appreciated if you could investigate whether your Products as our raw materials contain any of the Restricted Substances and certify it.</p>
+          <p style="margin-top:8px">In case that any of Restricted Substances in your Products exceed the threshold, we may have the discussion to deal with it.</p>
+        </div>
+      </div>
+
+      <div class="guide-section">
+        <div class="guide-title"><span class="guide-num">2</span>Restricted Substance</div>
+        <div class="guide-body">
+          <p>Please refer to the attached sheet named <em>(Restricted substances and its Threshold level)</em> for "Restricted Substances". Each restricted substance is overlapped to "substances to be managed".</p>
+          <p style="margin-top:8px">"Restricted Substances" have been selected by reference to IEC62474. Please refer to the list of Declarable and Reference substances of IEC62474 for the same substance group as described in IEC62474.</p>
+        </div>
+      </div>
+
+      <div class="guide-section">
+        <div class="guide-title"><span class="guide-num">3</span>Guidance of Survey and Preparation of Certificate</div>
+        <div class="guide-body">
+          <ol>
+            <li>Please specify the component elements of your Products and collate them with Restricted Substances.</li>
+            <li>In the survey, if "Restricted Substances" is not contained, please select Option 1. This entry is completed.</li>
+            <li>Regarding the content of "restricted substance", "Intentional addition" is content, and it is content that the substance is included in the product such as "impurity" and "by-product" which is confirmed.</li>
+            <li>Please select Option 2, 3, or 4 if "Restricted substances" are contained. If more than 2 items are applied, please select all applicable options.</li>
+            <li>Continuously, please fill in the following contents in the "Table of Investigation regarding Restricted Substances":
+              <ol type="a" style="margin-top:6px;margin-left:16px">
+                <li>Write contained substance name and CAS No. (if CAS No. is unidentified, it is not necessary to write it.)</li>
+                <li>Write the content of the substance by weight ratio "ppm". Weight ratio is substance weight per part which includes the substance. (If the product is homogeneous material such as chemical product, fill in the content in the product.)</li>
+                <li>Write down the reason of contained the substance such as remained solvent. When the product is composed by two or more materials such as article, write the part which includes the substance.</li>
+              </ol>
+            </li>
+            <li>Ultimately, the responsible person checks the result of survey and affixes a signature on the certificate.</li>
+          </ol>
+          <p style="margin-top:10px;font-weight:600;color:var(--navy)">Thank you for your cooperation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button type="button" class="btn btn-ghost" onclick="showTab(2)">← Back</button>
+    <button type="button" class="btn btn-primary" onclick="showTab(4)">Next: Restricted Sub. →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     TAB 5: RESTRICTED SUBSTANCES
+════════════════════════════════════════════════════════ -->
+<div class="panel" id="tab-4">
+  <div class="card">
+    <div class="card-hdr"><div class="badge">5</div><h2>Certificate of Investigation — Restricted Substances</h2></div>
+    <div class="card-body">
+      <div class="cert-box">
+        <strong>Certificate of Investigation regarding Restricted Substances</strong><br><br>
+        I hereby certify that investigation result regarding restricted substances is as below.<br>
+        <em>In the product — Please select the corresponding item:</em>
+      </div>
+
+      <div class="radio-opt" id="ropt1">
+        <input type="radio" name="certificate" value="1" id="cert1" onchange="onCertChange()">
+        <label for="cert1"><strong>1.</strong> &nbsp;Restricted substances listed in [table of Investigation regarding Restricted Substances] are <strong>not included</strong> in the product.</label>
+      </div>
+      <div class="radio-opt" id="ropt2">
+        <input type="radio" name="certificate" value="2" id="cert2" onchange="onCertChange()">
+        <label for="cert2"><strong>2.</strong> &nbsp;Restricted substances listed in [table of Investigation regarding Restricted Substances] are <strong>not intentionally added</strong>, but included in the product <strong>less than Threshold Level</strong> as impurities.<br>
+        <small style="opacity:.75">* The substance name, the content, the reason of contained, and the part which include impurities are described in [table of Investigation regarding Restricted Substances]</small></label>
+      </div>
+      <div class="radio-opt" id="ropt3">
+        <input type="radio" name="certificate" value="3" id="cert3" onchange="onCertChange()">
+        <label for="cert3"><strong>3.</strong> &nbsp;Restricted substances listed in [table of Investigation regarding Restricted Substances] are not intentionally added, but included in the product <strong>equal or more than Threshold Level</strong> as impurities.<br>
+        <small style="opacity:.75">* The substance name, the content, the reason of contained, and the part which include impurities are described in [table of Investigation regarding Restricted Substances]</small></label>
+      </div>
+      <div class="radio-opt" id="ropt4">
+        <input type="radio" name="certificate" value="4" id="cert4" onchange="onCertChange()">
+        <label for="cert4"><strong>4.</strong> &nbsp;Restricted substances listed in [table of Investigation regarding Restricted Substances] are <strong>intentionally added</strong>.<br>
+        <small style="opacity:.75">* The substance name, the content, the reason of contained, and the part which include intentional added substance are described in [table of Investigation regarding Restricted Substances]</small></label>
+      </div>
+
+      <div id="certDetail" style="display:none;margin-top:16px">
+        <div class="callout amber"><span class="ci">⚠️</span><span>Since you selected Option 2, 3, or 4 — please complete the table below with details of contained substances.</span></div>
+        <div class="fg">
+          <div class="field"><label>Substance name, CAS No., content (ppm), reason of contained, and part which includes the substance: <span class="req">*</span></label>
+            <textarea name="cert_detail" id="certDetailText" placeholder="e.g. Lead (Pb), CAS 7439-92-1, 50 ppm, residual from raw material, in polymer matrix" style="min-height:80px"></textarea></div>
+        </div>
+      </div>
+
+      <div class="footnotes">
+        <strong>Footnotes:</strong><br>
+        *1) "Inclusion of substances" means substances are intentionally added into the product, or there is already-known or possibility that substances are in the product (e.g. information received from raw material manufacturer, data confirmed by some methods, chemical impurities in natural material, or substances generated as by-products/residuals such as residual solvent, un-reacted monomers, catalyst residues).<br>
+        *2) Intentionally added: Deliberate use in the formulation of a product where its continued presence is desired to provide a specific characteristic, appearance or quality.<br>
+        *3) Impurities: The inclusion of a substance which is not intentional addition.<br>
+        *4) Threshold level: Concentration level which defines the limit (equal to or above) which the presence of a substance in a product shall be prohibited. Please refer to Appendix I [restricted substances and its Threshold level].
+      </div>
+
+      <div class="sub-hdr" style="margin-top:20px">Table of Investigation regarding Restricted Substances</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Please provide information if any of the product listed of your company contain any of the listed chemicals or substances below:</p>
+
+      <div id="restSearch" style="margin-bottom:8px">
+        <input type="text" id="restSearchInput" class="app-search" placeholder="🔍 Search restricted substances..." oninput="filterRest(this.value)">
+      </div>
+      <div class="tbl-wrap">
+      <table class="tbl rest-tbl" id="restTable">
+        <thead><tr>
+          <th style="min-width:220px">Substances</th>
+          <th style="min-width:140px">CAS No.</th>
+          <th style="text-align:center;width:100px">Present (YES/NO)</th>
+          <th style="min-width:130px">If yes, Amount (ppm)</th>
+          <th style="min-width:180px">Content reason &amp; part</th>
+          <th style="min-width:120px">Threshold Level</th>
+        </tr></thead>
+        <tbody id="restBody"></tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button type="button" class="btn btn-ghost" onclick="showTab(3)">← Back</button>
+    <button type="button" class="btn btn-primary" onclick="showTab(5)">Next: Allergen →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     TAB 6: ALLERGEN
+════════════════════════════════════════════════════════ -->
+<div class="panel" id="tab-5">
+  <div class="card">
+    <div class="card-hdr"><div class="badge">6</div><h2>Allergen Disclosures</h2></div>
+    <div class="card-body">
+      <div class="callout blue">
+        <span class="ci">ℹ️</span>
+        <span>Please confirm whether the following allergens are used in the formulation of your supplied product. Indicate: <strong>YES</strong> or <strong>NO</strong> for each column.</span>
+      </div>
+      <div class="tbl-wrap">
+      <table class="tbl al-tbl">
+        <thead><tr>
+          <th style="width:40px;text-align:center">No.</th>
+          <th style="min-width:300px">Allergen</th>
+          <th>Present in Product<br>(YES/NO)</th>
+          <th>Used on same line/<br>equipment (YES/NO)</th>
+          <th>Used in same<br>facility (YES/NO)</th>
+        </tr></thead>
+        <tbody id="allergenBody"></tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button type="button" class="btn btn-ghost" onclick="showTab(4)">← Back</button>
+    <button type="button" class="btn btn-primary" onclick="showTab(6)">Next: Other Regs →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     TAB 7: OTHER REGULATIONS
+════════════════════════════════════════════════════════ -->
+<div class="panel" id="tab-6">
+  <div class="card">
+    <div class="card-hdr"><div class="badge">7</div><h2>Other Regulations Compliance</h2></div>
+    <div class="card-body">
+      <div class="callout blue">
+        <span class="ci">ℹ️</span>
+        <span>Please confirm whether your product complies with the following regulations. Use <strong>YES</strong> = Compliant, <strong>NO</strong> = Non-compliant, <strong>N/A</strong> = Not applicable. Add SML value where required.</span>
+      </div>
+      <div class="tbl-wrap">
+      <table class="tbl reg-tbl">
+        <thead><tr>
+          <th style="width:42px;text-align:center">No.</th>
+          <th style="min-width:380px">Regulations</th>
+          <th style="text-align:center;width:110px">Compliance<br>(YES/NO/N/A)</th>
+          <th style="text-align:center;width:120px">SML limit<br>(mg/kg)</th>
+        </tr></thead>
+        <tbody id="regBody"></tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <button type="button" class="btn btn-ghost" onclick="showTab(5)">← Back</button>
+    <button type="button" class="btn btn-primary" onclick="showTab(7)">Next: Appendix I →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     TAB 8: APPENDIX I
+════════════════════════════════════════════════════════ -->
+<div class="panel" id="tab-7">
+  <div class="card">
+    <div class="card-hdr"><div class="badge">8</div><h2>Appendix I — Restricted Substances and Threshold Levels</h2></div>
+    <div class="card-body">
+      <div class="callout amber">
+        <span class="ci">⚠️</span>
+        <div>
+          <strong>*1)</strong> When the substance is included, please select "YES" from the dropdown menu.<br>
+          <strong>*2)</strong> When the substance is included and not shown in table, please write Substance Name and CAS No. in remarks.<br>
+          <strong>*3)</strong> When the product is composed by two or more materials such as an article, write the part which includes the substance.<br>
+          Please write the content of the substance by weight ratio "ppm". Weight ratio is substance weight per part which includes the substance.
+        </div>
+      </div>
+      <input type="text" class="app-search" id="appSearch" placeholder="🔍 Search substance name or CAS No..." oninput="filterApp(this.value)">
+      <div class="tbl-wrap">
+      <table class="tbl app-tbl">
+        <thead><tr>
+          <th>No.</th>
+          <th style="min-width:200px">Substance Name</th>
+          <th style="min-width:130px">CAS No.</th>
+          <th style="min-width:200px">Application(s)</th>
+          <th style="min-width:140px">Threshold Level</th>
+          <th style="text-align:center;width:95px">Present<br>YES/NO</th>
+          <th style="text-align:center;width:100px">If yes,<br>Amount (%wt)</th>
+        </tr></thead>
+        <tbody id="appBody"></tbody>
+      </table>
+      </div>
+      <div class="fg" style="margin-top:16px">
+        <div class="field">
+          <label>Additional substances not listed above (please specify Substance Name and CAS No.):</label>
+          <textarea name="app_extra" placeholder="Substance Name — CAS No. — Amount (ppm) — Reason — Part..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DECLARATION -->
+  <div class="card" style="margin-top:18px">
+    <div class="card-hdr" style="background:var(--green)"><div class="badge" style="background:rgba(255,255,255,.2)">✍️</div><h2>Declaration &amp; Submission</h2></div>
+    <div class="card-body">
+      <div class="cert-box" style="border-color:var(--green);background:var(--green-lt);color:#1a3a1a">
+        <strong>Declaration of Accuracy</strong><br><br>
+        I hereby declare that the information provided in this survey is accurate, complete, and truthful to the best of my knowledge. I understand that AGC Vinythai Company Limited may contact me for further clarification or additional documentation. I confirm that any changes in the composition or formulation of the supplied product will be notified to AGC Vinythai Company Limited immediately.
+      </div>
+      <div class="fg c2">
+        <div class="field"><label>Authorized Signatory Name <span class="req">*</span></label>
+          <input type="text" name="signatory_name" id="f_signame" placeholder="Full name" required></div>
+        <div class="field"><label>Position / Title <span class="req">*</span></label>
+          <input type="text" name="signatory_title" id="f_sigtitle" placeholder="e.g. General Manager" required></div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="chk-wrap"><input type="checkbox" id="chk1"><label for="chk1">I confirm that all information provided in this form is <strong>accurate and complete</strong> to the best of my knowledge.</label></div>
+        <div class="chk-wrap"><input type="checkbox" id="chk2"><label for="chk2">I agree to <strong>notify AGC Vinythai immediately</strong> if there are any changes to the product composition or formulation.</label></div>
+        <div class="chk-wrap"><input type="checkbox" id="chk3"><label for="chk3">I consent to AGC Vinythai Company Limited processing this data for regulatory compliance purposes.</label></div>
+      </div>
+      <div id="subError" style="display:none;margin-top:10px" class="callout red">
+        <span class="ci">❌</span><span id="subErrorMsg">Please complete all required fields and checkboxes.</span>
+      </div>
+      <div class="nav-bar">
+        <button type="button" class="btn btn-ghost" onclick="showTab(6)">← Back</button>
+        <button type="button" class="btn btn-success btn-lg" onclick="submitForm()">✅ Submit Survey</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</form>
+
+<!-- SUCCESS -->
+<div id="success-screen">
+  <div class="suc-icon">🎉</div>
+  <div class="suc-title">Survey Submitted Successfully!</div>
+  <div class="suc-ref" id="refNum">REF: AVT-2026-XXXX</div>
+  <div class="suc-sub">Thank you for completing the 2026 Raw Materials Regulatory Supplier Survey. Your response has been received and will be reviewed by the AGC Vinythai regulatory team.<br><br>A confirmation email will be sent to your registered email address within 1 business day.</div>
+  <p style="font-size:13px;color:var(--muted)">Questions? Contact: <strong>pimpattra.yung@agc.com</strong></p>
+</div>
+
+</div><!-- /page -->
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════
+const SUBSTANCES = [{"no": 1, "name": "[Phthalato(2-)]dioxotrilead", "cas": "69011-06-9", "app": "All", "thr": "0.1 mass% of article"}, {"no": 2, "name": "1,2-benzenedicarboxylic acid, di-C6-10-alkyl esters or mixed decyl and hexyl and octyl diesters", "cas": "68515-51-5; 68648-93-1", "app": "Plasticisers, lubricants, adhesives, coatings, cable compounding, polymer foils,", "thr": "0.1 mass% of article"}, {"no": 3, "name": "1,2-Benzenedicarboxylic acid, di-C6-8-branched alkyl esters, C7-rich (DIHP)", "cas": "71888-89-6", "app": "Plasticizer, dye, pigment, paint, ink, adhesive, lubricant", "thr": "0.1 mass% of article"}, {"no": 4, "name": "1,2-Benzenedicarboxylic acid, di-C7-11-branched and linear alkyl esters (DHNUP)", "cas": "68515-42-4", "app": "Plasticizer, dye, pigment, paint, ink, adhesive, lubricant", "thr": "0.1 mass% of article"}, {"no": 5, "name": "1,2-Benzenedicarboxylic acid, dihexyl ester, branched and linear", "cas": "68515-50-4", "app": "Used as a plasticizer for certain plastics and rubbers", "thr": "0.1 mass% of article"}, {"no": 6, "name": "1,2-Benzenedicarboxylic acid, dipentyl ester, branched and linear", "cas": "84777-06-0", "app": "Plasticizer in plastic materials in specialist applications, for example where h", "thr": "0.1 mass% of article"}, {"no": 7, "name": "1,2-bis(2-methoxyethoxy)ethane (TEGDME; triglyme)", "cas": "112-49-2", "app": "Solvent may be used in battery electrolytes for lithium batteries. May be in fou", "thr": "0.1 mass% of article"}, {"no": 8, "name": "1,2-Diethoxyethane", "cas": "629-14-1", "app": "All", "thr": "0.1 mass% of article"}, {"no": 9, "name": "1,2-dimethoxyethane; ethylene glycol dimethyl ether (EGDME)", "cas": "110-71-4", "app": "Solvent used in battery electrolytes for lithium batteries. May be in found in p", "thr": "0.1 mass% of article"}, {"no": 10, "name": "1,3-propanesultone", "cas": "1120-71-4", "app": "All", "thr": "0.1 mass% of article"}, {"no": 11, "name": "1,6,7,8,9,14,15,16,17,17,18,18-Dodecachloropentacyclo[12.2.1.16,9.02,13.05,10]octadeca-7,15-diene (“Dechlorane Plus”™)", "cas": "-", "app": "Flame retardant for electric wire and cable covering material", "thr": "0.1 mass% of article"}, {"no": 12, "name": "1.2-Benzenedicarboxylic acid, dipentylester, branched and linear", "cas": "84777-06-0", "app": "All", "thr": "0.1 mass% of article"}, {"no": 13, "name": "2-(2H-benzotriazol-2-yl)-4-(tert-butyl)-6-(sec-butyl)phenol (UV-350)", "cas": "36437-37-3", "app": "UV stabilizer", "thr": "0.1 mass% of article"}, {"no": 14, "name": "2-(2H-benzotriazol-2-yl)-4,6-ditertpentylphenol (UV-328)", "cas": "25973-55-1", "app": "UV stabilizer", "thr": "0.1 mass% of article"}, {"no": 15, "name": "2,2-bis(4'-hydroxyphenyl)-4-methylpentane", "cas": "6807-17-6", "app": "White crystalline powder, Raw material for epoxy resins, Raw materials for polyc", "thr": "0.1 mass% of article"}, {"no": 16, "name": "2,2'-dichloro-4,4'-methylenedianiline (MOCA)", "cas": "101-14-4", "app": "All", "thr": "0.1 mass% of article"}, {"no": 17, "name": "2,4-di-tert-butyl-6-(5-chlorobenzotriazol-2-yl)phenol (UV-327)", "cas": "3864-99-1", "app": "UV stabilizer", "thr": "0.1 mass% of article"}, {"no": 18, "name": "2-benzotriazol-2-yl-4,6-di-tert-butylphenol (UV-320)", "cas": "3846-71-7", "app": "UV-stabilizer in adhesives, paints, printing inks, plastics, inked ribbons, putt", "thr": "0.1 mass% of article"}, {"no": 19, "name": "2-ethylhexyl 10-ethyl-4,4-dioctyl-7-oxo-8-oxa-3,5-dithia-4-stannatetradecanoate (DOTE)", "cas": "15571-58-1", "app": "PVC stabilizer", "thr": "0.1 mass% of article"}, {"no": 20, "name": "4-(1,1,3,3-tetramethylbutyl)phenol", "cas": "140-66-9", "app": "Unreacted process chemical", "thr": "0.1 mass% of article"}, {"no": 21, "name": "4,4'-(1-methylpropylidene)bisphenol", "cas": "77-40-7", "app": "Antioxidant for plasticizer and PVC, ink, paint and adhesive; used as monomer in", "thr": "0.1 mass% of article"}, {"no": 22, "name": "4,4'-isopropylidenediphenol", "cas": "80-05-7", "app": "Antioxidant for plasticizer and PVC, ink, paint and adhesive; used as monomer in", "thr": "0.1 mass% of article"}, {"no": 23, "name": "4-[4,4'-bis(dimethylamino) benzhydrylidene] cyclohexa-2,5-dien-1-ylidene] dimethylammonium chloride (C.I. Basic Violet 3)", "cas": "548-62-9", "app": "All", "thr": "0.1 mass% of article"}, {"no": 24, "name": "4-Aminoazobenzene", "cas": "60-09-3", "app": "All", "thr": "0.1 mass% of article"}, {"no": 25, "name": "4-Nonylphenol, branched and linear", "cas": "-", "app": "Paint, glues and polymers", "thr": "0.1 mass% of article"}, {"no": 26, "name": "4-Nonylphenol, branched and linear, ethoxylated", "cas": "-", "app": "Nonylphenol ethoxylates are used in paints, lacquers and varnishes in concentrat", "thr": "0.1 mass% of article"}, {"no": 27, "name": "6,6'-di-tert-butyl-2,2'-methylenedi-p-cresol", "cas": "119-47-1", "app": "Adhesives, sealants, lubricants, fuels, hydraulic fluids, metal working, antioxi", "thr": "0.1 mass% of article"}, {"no": 28, "name": "Alkanes, C10-13, chloro (Short Chain Chlorinated Paraffins)", "cas": "-", "app": "Plasticizer for PVC, flame retardant", "thr": "0.1 mass% of article"}, {"no": 29, "name": "Aluminosilicate Refractory Ceramic Fibres", "cas": "-", "app": "Thermal insulation for high temperature test equipment", "thr": "0.1 mass% of article"}, {"no": 30, "name": "Ammonium pentadecafluorooctanoate (APFO)", "cas": "3825-26-1", "app": "APFO is used as an emulsion stabilizer to manufacture polyvinylidene fluoride (P", "thr": "0.1 mass% of article"}, {"no": 31, "name": "Asbestos", "cas": "-", "app": "All", "thr": "Intentionally added"}, {"no": 32, "name": "Azocolourants and Azodyes which form certain aromatic amines", "cas": "-", "app": "Pigment, dyes, colorants,Textiles and leather", "thr": "0.003% by weight of the finished textile/leather product"}, {"no": 33, "name": "Benz[a]anthracene", "cas": "56-55-3", "app": "Impurities in carbon black, which is used as coloring agent in plastics and soft", "thr": "0.1 mass% of article"}, {"no": 34, "name": "Benzenamine, N-phenyl-, reaction products with styrene and 2,4,4-trimethylpentene （BNST）", "cas": "68921-45-9", "app": "All", "thr": "0.1% by weight\n(1,000 ppm) of the Article"}, {"no": 35, "name": "Benzo[a]anthracene (BaA)", "cas": "56-55-3", "app": "Impurities in carbon black, which is used as coloring agent in plastics and soft", "thr": "0.0001 mass% of the plastic or rubber part"}, {"no": 36, "name": "Benzo[a]pyrene (BaP)", "cas": "50-32-8", "app": "Impurities in carbon black, which is used as coloring agent in plastics and soft", "thr": "0.0001 mass% of the plastic or rubber part"}, {"no": 37, "name": "Benzo[b]fluoranthene (BbFA)", "cas": "205-99-2", "app": "Impurities in carbon black, which is used as coloring agent in plastics and soft", "thr": "0.0001 mass% of the plastic or rubber part"}, {"no": 38, "name": "Benzo[def]chrysene (Benzo[a]pyrene)", "cas": "50-32-8", "app": "Impurities in carbon black, which is used as coloring agent in plastics and soft", "thr": "0.1 mass% of article"}, {"no": 39, "name": "Benzo[ghi]perylene", "cas": "191-24-2", "app": "Impurities in carbon black, which is used as coloring agent in plastics and soft", "thr": "0.1 mass% of article"}, {"no": 40, "name": "Benzo[j]fluoranthene (BjFA)", "cas": "205-82-3", "app": "Impurities in carbon black, which is used as coloring agent in plastics and soft", "thr": "0.0001 mass% of the plastic or rubber part"}, {"no": 41, "name": "Benzo[k]fluoranthene", "cas": "207-08-9", "app": "Impurities in carbon black, which is used as coloring agent in plastics and soft", "thr": "0.1 mass% of article"}, {"no": 42, "name": "Benzo[k]fluoranthene (BkFA)", "cas": "207-08-9", "app": "Impurities in carbon black, which is used as coloring agent in plastics and soft", "thr": "0.0001 mass% of the plastic or rubber part"}, {"no": 43, "name": "Benzyl butyl phthalate (BBP)", "cas": "85-68-7", "app": "Plasticizer, dye, pigment, paint, ink, adhesive, lubricant", "thr": "0.1 mass% in homogenous material"}, {"no": 44, "name": "Beryllium Oxide (BeO)", "cas": "1304-56-9", "app": "Ceramics", "thr": "0.1 mass% of article"}, {"no": 45, "name": "Bis (2-ethylhexyl)phthalate (DEHP)", "cas": "117-81-7", "app": "Plasticizer, dye, pigment, paint, ink, adhesive, lubricant", "thr": "0.1 mass% in homogenous material"}, {"no": 46, "name": "Bis(2-(2-methoxyethoxy)ethyl)ether", "cas": "143-24-8", "app": "Solvent in electrolyte in lithium-ion batteries, solvent in other manufacturing ", "thr": "0.1 mass% of article"}, {"no": 47, "name": "Bis(2-methoxyethyl) ether", "cas": "111-96-6", "app": "All", "thr": "0.1 mass% of article"}, {"no": 48, "name": "Bis(2-methoxyethyl) phthalate", "cas": "117-82-8", "app": "All", "thr": "0.1 mass% of article"}, {"no": 49, "name": "Bis(pentabromophenyl) ether (decabromodiphenyl ether) (DecaBDE)", "cas": "1163-19-5", "app": "Flame retardant", "thr": "0.1 mass% of article"}, {"no": 50, "name": "Bis(tributyltin) oxide (TBTO)", "cas": "56-35-9", "app": "Antiseptic, antifungal agent, paint, pigment, antistaining, refrigerant, foaming", "thr": "0.1 mass% of article"}, {"no": 51, "name": "Boric acid", "cas": "10043-35-3\n11113-50-1", "app": "All", "thr": "0.1 mass% of article"}, {"no": 52, "name": "Brominated flame retardants (other than PBBs, PBDEs, or HBCDD)", "cas": "-", "app": "Flame retardant in printed wiring board laminate & Plastic materials except", "thr": "0.09 mass% total bromine content in laminate & plastic material"}, {"no": 53, "name": "Butyl benzyl phthalate (BBP)", "cas": "85-68-7", "app": "All", "thr": "Intentionally added or 0.1%\nby weight (1,000 ppm) in\nhomogeneous material"}, {"no": 54, "name": "C9-C14 PFCA-related substances", "cas": "-", "app": "Greases, textiles and other coated products, and emulsifiers used for manufactur", "thr": "0.000026 mass% for the sum of C9-C14 PFCA-related substances in Article or Mixture"}, {"no": 55, "name": "Cadmium", "cas": "7440-43-9", "app": "Pigments, anti-corrosion surface treatments, optical glass, heat stabilizers, pl", "thr": "0.1 mass% of article"}, {"no": 56, "name": "Cadmium hydroxide", "cas": "21041-95-2", "app": "It is generated in the anodes of nickel-cadmium and silver-cadmium  batteries du", "thr": "0.1 mass% of article"}, {"no": 57, "name": "Cadmium oxide", "cas": "1306-19-0", "app": "All", "thr": "0.1 mass% of article"}, {"no": 58, "name": "Cadmium sulphide", "cas": "1306-23-6", "app": "All", "thr": "0.1 mass% of article"}, {"no": 59, "name": "Cadmium/cadmium compounds", "cas": "-", "app": "All, except batteries", "thr": "Intentionally added or 0.01%\nby weight (100 ppm) of\nhomogeneous materials"}, {"no": 60, "name": "Chlorinated Flame Retardants (CFR)", "cas": "-", "app": "flame retardant for housing, connectors, package molding sealing", "thr": "0.1 mass% chlorine in plastic materials"}, {"no": 61, "name": "Chromium (VI) Compounds", "cas": "-", "app": "Pigment, paint, ink, catalyst, plating, anticorrosion surface treatment, dye, pa", "thr": "0.1 mass% of total Cr+6 in homogenous material"}, {"no": 62, "name": "Chrysen (CHR)", "cas": "218-01-9", "app": "Impurities in carbon black, which is used as coloring agent in plastics and soft", "thr": "0.0001 mass% of the plastic or rubber part"}, {"no": 63, "name": "Chrysene", "cas": "218-01-9", "app": "Impurities in carbon black, which is used as coloring agent in plastics and soft", "thr": "0.1 mass% of article"}, {"no": 64, "name": "Cobalt dichloride", "cas": "7646-79-9", "app": "Pneumatic panels to indicate water contamination", "thr": "0.1 mass% of article"}, {"no": 65, "name": "Cobalt/Cobalt compounds", "cas": "-", "app": "Batteries", "thr": "Intentionally Added"}, {"no": 66, "name": "Decabromodiphenyl ether", "cas": "1163-19-5", "app": "All", "thr": "0.1 mass% of article"}, {"no": 67, "name": "Decamethylcyclopentasiloxane", "cas": "541-02-6", "app": "Siloxanes are monomers used to manufacture silicones. Residuals may remain in si", "thr": "0.1 mass% of article"}, {"no": 68, "name": "Diarsenic Pentoxide", "cas": "1303-28-2", "app": "All", "thr": "0.1 mass% of article"}, {"no": 69, "name": "Diarsenic Trioxide", "cas": "1327-53-3", "app": "All", "thr": "0.1 mass% of article"}, {"no": 70, "name": "Dibenzo[a,h]anthracene (DBAhA)", "cas": "53-70-3", "app": "Impurities in carbon black, which is used as coloring agent in plastics and soft", "thr": "0.0001 mass% of the plastic or rubber part"}, {"no": 71, "name": "Diboron trioxide", "cas": "1303-86-2", "app": "All", "thr": "0.1 mass% of article"}, {"no": 72, "name": "Dibutyl phthalate (DBP)", "cas": "84-74-2", "app": "Plasticizer, dye, pigment, paint, ink, adhesive, lubricant", "thr": "0.1 mass% in homogenous material"}, {"no": 73, "name": "Dibutylbis(pentane-2,4-dionato-O,O')tin", "cas": "22673-19-4", "app": "Used as biocides and as stabilisers in plastics. Used also as a catalyst and in ", "thr": "0.1 mass% of article"}, {"no": 74, "name": "Dibutyltin (DBT) compounds", "cas": "-", "app": "All", "thr": "0.1 mass% of article"}, {"no": 75, "name": "Dibutyltin dichloride (DBTC)", "cas": "683-18-1", "app": "All", "thr": "0.1 mass% of article"}, {"no": 76, "name": "Dicyclohexyl phthalate", "cas": "84-61-7", "app": "Plasticizer, dye, pigment, paint, ink, manufacture of adhesive, lubricant", "thr": "0.1 mass% of article"}, {"no": 77, "name": "Diisobutyl phthalate (DIDP)", "cas": "84-69-5", "app": "Plasticizer, dye, pigment, paint, ink, adhesive, lubricant", "thr": "0.1 mass% in homogenous material"}, {"no": 78, "name": "Diisohexyl phthalate", "cas": "71850-09-4", "app": "Used as a plasticizer for certain plastics and rubbers", "thr": "0.1 mass% of article"}, {"no": 79, "name": "Diisopentyl phthalate", "cas": "605-50-5", "app": "Plasticizer in plastic materials in specialist applications, for example where h", "thr": "0.1 mass% of article"}, {"no": 80, "name": "Dimethylfumarate (DMF)", "cas": "624-49-7", "app": "Biocide, mold prevention treatment of electronic leather seats,  including recli", "thr": "0.00001 mass%  of the part"}, {"no": 81, "name": "Di-n-hexyl Phthalate (DnHP)", "cas": "84-75-3", "app": "All", "thr": "0.1 mass% of article"}, {"no": 82, "name": "Dioctyltin (DOT) compounds", "cas": "-", "app": "(a) textile and leather articles intended to come into contact with the skin, (b", "thr": "0.1 mass% of article"}, {"no": 83, "name": "Dioctyltin dilaurate, stannane, dioctyl-, bis(coco acyloxy) derivs., and any other stannane, dioctyl-, bis(fatty acyloxy) derivs. wherein C12 is the predominant carbon number of the fatty acyloxy moiety", "cas": "-", "app": "Stabilisers and catalysts in the production of e.g. plastics and rubber. Used fo", "thr": "0.1 mass% of article"}, {"no": 84, "name": "Dioxobis(stearato)trilead", "cas": "12578-12-0", "app": "All", "thr": "0.1 mass% of article"}, {"no": 85, "name": "Dipentyl phthalate (DPP)", "cas": "131-18-0", "app": "All", "thr": "0.1 mass% of article"}, {"no": 86, "name": "Disodium 3,3'-[[1,1'-biphenyl]-4,4'-diylbis(azo)]bis(4-aminonaphthalene-1-sulphonate) (C.I. Direct Red 28)", "cas": "573-58-0", "app": "Dye for textiles and paper", "thr": "0.1 mass% of article"}, {"no": 87, "name": "Disodium 4-amino-3-[[4'-[(2,4-diaminophenyl)azo][1,1'-biphenyl]-4-yl]azo]-5-hydroxy-6-(phenylazo)naphthalene-2,7-disulphonate (C.I. Direct Black 38)", "cas": "1937-37-7", "app": "Used in ink for printers", "thr": "0.1 mass% of article"}, {"no": 88, "name": "Disodium octaborate", "cas": "12008-41-2", "app": "Wooden veneer sheets and pressed wooden panels (as a constituent within the star", "thr": "0.1 mass% of article"}, {"no": 89, "name": "Disodium tetraborate, anhydrous", "cas": "-", "app": "All", "thr": "0.1 mass% of article"}, {"no": 90, "name": "Dodecamethylcyclohexasiloxane", "cas": "540-97-6", "app": "Siloxanes are monomers used to manufacture silicones. They may remain as unreact", "thr": "0.1 mass% of article"}, {"no": 91, "name": "Fatty acids, C16-18, lead salts", "cas": "91031-62-8", "app": "All", "thr": "0.1 mass% of article"}, {"no": 92, "name": "Fluoranthene", "cas": "206-44-0", "app": "Impurities in carbon black, which is used as coloring agent in plastics and soft", "thr": "0.1 mass% of article"}, {"no": 93, "name": "Fluorinated Greenhouse Gases (PFC, SF6, HFC)", "cas": "-", "app": "Refrigerants, blowing agents, extinguishing agents, cleaning agents, insulating ", "thr": "Intentionally Added"}, {"no": 94, "name": "Formaldehyde", "cas": "-", "app": "Textiles", "thr": "0.0075% by weight (75 ppm)\nof textile product"}, {"no": 95, "name": "Halogenated Flame Retardants", "cas": "-", "app": "Flame retardant in electronic displays", "thr": "Intentionally added"}, {"no": 96, "name": "Hexabromocyclododecane (HBCDD) and all major diastereoisomers", "cas": "-", "app": "Flame retardant; mainly used for expanded polystyrene and some types of fiber", "thr": "0.1 mass% of article"}, {"no": 97, "name": "Hexahydro-1-methylphathalic anhydride,", "cas": "48122-14-1", "app": "", "thr": "0.1 mass% of article"}, {"no": 98, "name": "Hexahydro-3-methylphathalic anhydride", "cas": "57110-29-9", "app": "", "thr": ""}, {"no": 99, "name": "Hexahydro-4-methylphathalic anhydride,", "cas": "19438-60-9", "app": "All", "thr": "0.1% by weight"}, {"no": 100, "name": "Hexahydromethylphathalic anhydride,", "cas": "25550-51-0", "app": "", "thr": ""}, {"no": 101, "name": "Hexahydromethylphthalic anhydride", "cas": "-", "app": "Primary use is as a hardener for epoxy resins.", "thr": "0.1 mass% of article"}, {"no": 102, "name": "Imidazolidine-2-thione (2-imidazoline-2-thiol)", "cas": "96-45-7", "app": "used as a catalyst in some acrylic adhesive glues which may be used in adhesive ", "thr": "0.1 mass% of article"}, {"no": 103, "name": "Lead", "cas": "7439-92-1", "app": "Steel, aluminum and copper alloys, lead acid batteries, solder and other applica", "thr": "0.1 mass% of article"}, {"no": 104, "name": "Lead chromate", "cas": "7758-97-6", "app": "All", "thr": "0.1 mass% of article"}, {"no": 105, "name": "Lead chromate molybdate sulphate red (C.I. Pigment Red 104)", "cas": "12656-85-8", "app": "Colorant in plastics; Colorant in red paint", "thr": "0.1 mass% of article"}, {"no": 106, "name": "Lead cyanamidate", "cas": "20837-86-9", "app": "Used in anticorrosion coatings e.g. steel articles", "thr": "0.1 mass% of article"}, {"no": 107, "name": "Lead dinitrate", "cas": "10099-74-8", "app": "All", "thr": "0.1 mass% of article"}, {"no": 108, "name": "Lead oxide sulfate", "cas": "12036-76-9", "app": "All", "thr": "0.1 mass% of article"}, {"no": 109, "name": "Lead sulfochromate yellow (C.I. Pigment Yellow 34)", "cas": "1344-37-2", "app": "Colorant in plastics; Colorant in yellow paint", "thr": "0.1 mass% of article"}, {"no": 110, "name": "Lead titanium trioxide", "cas": "12060-00-3", "app": "All", "thr": "0.1 mass% of article"}, {"no": 111, "name": "Lead titanium zirconium oxide", "cas": "12626-81-2", "app": "All", "thr": "0.1 mass% of article"}, {"no": 112, "name": "Lead/lead compounds", "cas": "-", "app": "All", "thr": "Intentionally added or 0.1%\nby weight (1 000 ppm) of lead\nin homogeneous materials"}, {"no": 113, "name": "Medium-chain chlorinated paraffins (MCCP)", "cas": "-", "app": "Flame retardant and / or plasticizer in PVC and rubber, paints and coatings, adh", "thr": "0.1 mass% of article"}, {"no": 114, "name": "Mercury/mercury compounds", "cas": "-", "app": "All, except batteries", "thr": "Intentionally added or 0.1% (1\n000 ppm) of mercury in\nhomogeneous material 8"}, {"no": 115, "name": "N,N-dimethylacetamide (DMAC)", "cas": "127-19-5", "app": "All", "thr": "0.1 mass% of article"}, {"no": 116, "name": "N,N-dimethylformamide", "cas": "68-12-2", "app": "All", "thr": "0.1 mass% of article"}, {"no": 117, "name": "Neodymium/Neodymium compounds", "cas": "-", "app": "HDDs (Hard Disk Drives)", "thr": "Intentionally Added"}, {"no": 118, "name": "Nickel", "cas": "7440-02-0", "app": "All, where prolonged skin contact is expected", "thr": "Intentionally added"}, {"no": 119, "name": "Nickel/Nickel Compounds", "cas": "-", "app": "Stainless steel, plating; Example application for prolonged skin contact is an e", "thr": "Intentionally Added"}, {"no": 120, "name": "Nitrobenzene", "cas": "98-95-3", "app": "All", "thr": "0.1 mass% of article"}, {"no": 121, "name": "Nonadecafluorodecanoic acid (PFDA) and its sodium and ammonium salts", "cas": "-", "app": "Plasticizer, lubricant, corrosion inhibitor", "thr": "0.1 mass% of article"}, {"no": 122, "name": "N-pentyl-isopentylphthalate", "cas": "776297-69-9", "app": "All", "thr": "0.1 mass% of article"}, {"no": 123, "name": "Octamethylcyclotetrasiloxane", "cas": "556-67-2", "app": "Siloxanes are monomers used to manufacture silicones. They may remain as unreact", "thr": "0.1 mass% of article"}, {"no": 124, "name": "Orange lead (lead tetroxide)", "cas": "1314-41-6", "app": "All", "thr": "0.1 mass% of article"}, {"no": 125, "name": "orthoboric acid, sodium salt", "cas": "-", "app": "As flame retardant/adhesive ingredients for wood, paper, cotton and other plant-", "thr": "0.1 mass% of article"}, {"no": 126, "name": "Ozone Depleting Substances", "cas": "-", "app": "All", "thr": "Intentionally added"}, {"no": 127, "name": "Ozone Depleting Substances (CFC, Halon, HBFC, HCFC & others)", "cas": "-", "app": "Refrigerant, foaming agent, extinguishant, solvent cleaner", "thr": "Intentionally Added"}, {"no": 128, "name": "Pentadecafluorooctanoic acid (PFOA)", "cas": "335-67-1", "app": "All", "thr": "0.1 mass% of article"}, {"no": 129, "name": "Pentalead tetraoxide sulphate", "cas": "12065-90-6", "app": "All", "thr": "0.1 mass% of article"}, {"no": 130, "name": "Pentazinc chromate octahydroxide", "cas": "49663-84-5", "app": "All", "thr": "0.1 mass% of article"}, {"no": 131, "name": "Perchlorates", "cas": "-", "app": "All", "thr": "0.0000006% by weight (0.006\nppm) of the product"}, {"no": 132, "name": "Perfluorobutane sulfonic acid (PFBS) and its salts", "cas": "-", "app": "Impurity in production of PFOS and alternative for PFOS, a surfactant which can ", "thr": "0.1 mass% of article"}, {"no": 133, "name": "Perfluorohexane-1-sulphonic acid and its salts", "cas": "-", "app": "Impurity in production of PFOS and alternative for PFOS, a surfactant which can ", "thr": "0.1 mass% of article"}, {"no": 134, "name": "Perfluorononan-1-oic-acid and its sodium and ammonium salts", "cas": "-", "app": "Surfactant in the production of the fluoropolymer polyvinylidene fluoride (PVDF)", "thr": "0.1 mass% of article"}, {"no": 135, "name": "Perfluorooctane sulfonates (PFOS)", "cas": "-", "app": "Antistatic agent for films and plastics", "thr": "Intentionally added or 1 microgram/m2 of coated material"}, {"no": 136, "name": "Perfluorooctanoic acid and its salts", "cas": "-", "app": "Greases, textiles and other coated consumer products, and emulsifiers used for m", "thr": "Intentionally added or 0.0000025 mass% of PFOA including its salts in article or mixture"}, {"no": 137, "name": "PFOA-related compounds", "cas": "-", "app": "Greases, textiles and other coated consumer products, and emulsifiers used for m", "thr": "Intentionally added or 0.0001 mass% of one or a combination of PFOA-related compounds,  in article or mixture"}, {"no": 138, "name": "Phenanthrene", "cas": "85-01-8", "app": "Impurities in carbon black, which is used as coloring agent in plastics and soft", "thr": "0.1 mass% of article"}, {"no": 139, "name": "Phenol, Isopropylated Phosphate (3:1) (PIP (3:1))", "cas": "68937-41-7", "app": "Flame retardant and/or plasticizer in polymers such as flexible polyurethane foa", "thr": "Intentionally added"}, {"no": 140, "name": "Phenol,2-(2H-benzotriazol-2-yl)-4,6-bis(1,1-dimethylethyl)", "cas": "3846-71-7", "app": "All", "thr": "0.1 mass% of article"}, {"no": 141, "name": "Phthalates, Selected Group 1 (DEHP, DBP, BBP, DIBP)", "cas": "-", "app": "Plasticizer, dye, pigment, paint, ink, adhesive, lubricant", "thr": "0.1 mass% as the sum of the phthalate concentrations in plasticized material"}, {"no": 142, "name": "Phthalates, Selected Group 2 (DIDP, DINP, DNOP)", "cas": "-", "app": "Plasticizer, dye, pigment, paint, ink, adhesive, lubricant", "thr": "0.1 mass% as the sum of the phthalate concentrations in plasticized material"}, {"no": 143, "name": "Polybrominated biphenyls (PBB)", "cas": "-", "app": "Flame retardant", "thr": "0.1 mass% in homogenous material"}, {"no": 144, "name": "Polybrominated diphenyl ethers (PBDE)", "cas": "-", "app": "Flame retardant", "thr": "0.1 mass% in homogenous material"}, {"no": 145, "name": "Polybrominated Diphenylethers (PBDEs)", "cas": "-", "app": "All", "thr": "Intentionally added or 0.1%\nby weight (1,000 ppm) in\nhomogeneous material"}, {"no": 146, "name": "Polychlorinated Biphenyls (PCBs) and specific substitutes", "cas": "-", "app": "Insulation oil, lubricant oil, electrical insulation medium, solvent, electrolyt", "thr": "Intentionally added"}, {"no": 147, "name": "Polychlorinated Naphthalenes (more than 3  chlorine atoms)", "cas": "-", "app": "Lubricant, paint, stabilizer (electric characteristic, flame-resistant, water-re", "thr": "Intentionally added"}, {"no": 148, "name": "Polychlorinated Terphenyls (PCTs)", "cas": "-", "app": "All", "thr": "0.005% by weight (50 ppm) in\nmaterial"}, {"no": 149, "name": "Polycyclic aromatic hydrocarbon (PAH)", "cas": "-", "app": "Rubber or plastic parts that come into direct, prolonged or repetitive skin or o", "thr": "0.0001 mass% (1ppm) of the\nplastic or rubber part"}, {"no": 150, "name": "Polyvinyl Chloride (PVC) and PVC Copolymers", "cas": "-", "app": "Plastic materials except printed wiring board laminates 4", "thr": "0.1 mass% of article"}, {"no": 151, "name": "Potassium hydroxyoctaoxodizincatedichromate", "cas": "11103-86-9", "app": "Paint, anti-corrosion", "thr": "0.1 mass% of article"}, {"no": 152, "name": "Pyrene", "cas": "129-00-0", "app": "Impurities in carbon black, which is used as coloring agent in plastics and soft", "thr": "0.1 mass% of article"}, {"no": 153, "name": "Pyrochlore, antimony lead yellow", "cas": "8012-00-8", "app": "All", "thr": "0.1 mass% of article"}, {"no": 154, "name": "Radioactive substances", "cas": "-", "app": "All", "thr": "Intentionally added"}, {"no": 155, "name": "Reaction mass of 2-ethylhexyl 10-ethyl-4,4-dioctyl-7-oxo-8-oxa-3,5-dithia-4-stannatetradecanoate and 2-ethylhexyl 10-ethyl-4-[[2-[(2-ethylhexyl)oxy]-2-oxoethyl]thio]-4-octyl-7-oxo-8-oxa-3,5-dithia-4-stannatetradecanoate (reaction mass of DOTE and MOTE)", "cas": "-", "app": "PVC stabilizer", "thr": "0.1 mass% of article"}, {"no": 156, "name": "Refractory Ceramic Fibres, Aluminosilicate", "cas": "-", "app": "All", "thr": "0.1 mass% of article"}, {"no": 157, "name": "Refractory Ceramic Fibres, Zirconia Aluminosilicate", "cas": "-", "app": "All", "thr": "0.1 mass% of article"}, {"no": 158, "name": "Selected Phthalates Group 1 (BBP, DBP, DEHP)", "cas": "-", "app": "Children's toy or child care article", "thr": "0.1 mass% of article"}, {"no": 159, "name": "Selected Phthalates Group 2 (DIDP, DINP, DNOP)", "cas": "-", "app": "Children's toy or child care article that can be placed in a child's mouth", "thr": "0.1 mass% of article"}, {"no": 160, "name": "Shortchain Chlorinated Paraffins (C10 – C13)", "cas": "-", "app": "All", "thr": "0.1 mass% of article"}, {"no": 161, "name": "Silicic acid (H2Si2O5), barium salt (1:1), lead-doped", "cas": "68784-75-8", "app": "Used in UV emitting light bulbs and lamps", "thr": "0.1 mass% of article"}, {"no": 162, "name": "Specific Heavy Metals Cd/Cd Compounds; Pb/Pb Compounds; Hg/Hg Compounds; CrVI Compounds", "cas": "-", "app": "Packaging, packaging component", "thr": "Intentionally added or 0.01%\nby weight (100ppm) of the\nsum of Cd, Hg, Pb, Cr^{6+} in the\nmaterial"}, {"no": 163, "name": "Strontium chromate", "cas": "7789-06-2", "app": "All", "thr": "0.1 mass% of article"}, {"no": 164, "name": "Sulfurous acid, lead salt, dibasic", "cas": "62229-08-7", "app": "All", "thr": "0.1 mass% of article"}, {"no": 165, "name": "Terphenyl, hydrogenated", "cas": "61788-32-7", "app": "Plasticizers, sealants, epoxy adhesives, paints and heat sinks", "thr": "0.1 mass% of article"}, {"no": 166, "name": "Tetraboron disodium heptaoxide, hydrate", "cas": "12267-73-1", "app": "All", "thr": "0.1 mass% of article"}, {"no": 167, "name": "Tetralead trioxide sulphate", "cas": "12202-17-4", "app": "Heat stabilizer for PVC, for example for wiring and cabling insulation", "thr": "0.1 mass% of article"}, {"no": 168, "name": "Tributyl Tin Oxide (TBTO)", "cas": "56-35-9", "app": "All", "thr": "0.1 mass% of article"}, {"no": 169, "name": "Trilead dioxide phosphonate", "cas": "12141-20-7", "app": "All", "thr": "0.1 mass% of article"}, {"no": 170, "name": "Tris(2-chloroethyl) phosphate", "cas": "115-96-8", "app": "Flame retardant", "thr": "0.1 mass% of article"}, {"no": 171, "name": "Tris(4-nonylphenyl, branched and linear) phosphite (TNPP) with ≥ 0.1% w/w of 4-nonylphenol, branched and linear (4-NP)", "cas": "-", "app": "stabilizer and antioxidant in the processing of various plastic materials such a", "thr": "0.1 mass% of article"}, {"no": 172, "name": "Tri-substituted organostannic compounds", "cas": "-", "app": "Stabilizer, antioxidant, antibacterial and antifungal agents, antifoulant, antis", "thr": "Intentionally added or 0.1 mass% of tin in the part"}, {"no": 173, "name": "Trixylyl phosphate", "cas": "25155-23-1", "app": "All", "thr": "0.1 mass% of article"}, {"no": 174, "name": "Zirconia Aluminosilicate Refractory Ceramic Fibres", "cas": "-", "app": "Thermal insulation for high temperature test equipment", "thr": "0.1 mass% of article"}];
+const RESTRICTED = [{"type": "group", "name": "Alkylphenols and derivatives"}, {"type": "sub", "name": "Octylphenolethoxylates", "cas": "9036-19-5, 9002-93-1, 68987-90-6", "group": "Alkylphenols and derivatives"}, {"type": "sub", "name": "Nonylphenolethoxylates", "cas": "9016-45-9, 26027-38-3, 68412-54-4, 104-35-8, 20427-84-3", "group": "Alkylphenols and derivatives"}, {"type": "sub", "name": "Nonylphenoxypolyethoxyethanol", "cas": "127087-87-0", "group": "Alkylphenols and derivatives"}, {"type": "sub", "name": "Octamethylcyclotetrasiloxane", "cas": "556-67-2", "group": "Alkylphenols and derivatives"}, {"type": "sub", "name": "Polyoxyethylene lauryl ether", "cas": "9002-92-0", "group": "Alkylphenols and derivatives"}, {"type": "group", "name": "Nonyl Phenols"}, {"type": "sub", "name": "Tris(nonylphenol) Phosphite", "cas": "26523-78-4", "group": "Nonyl Phenols"}, {"type": "sub", "name": "n-Nonylphenol (mixed isomers)", "cas": "104-40-5, 25154-52-3, 84852-15-3", "group": "Nonyl Phenols"}, {"type": "sub", "name": "Octyl phenol", "cas": "27193-28-8, 140-66-9, 1806-26-4)", "group": "Nonyl Phenols"}, {"type": "group", "name": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "4-Aminodiphenyl", "cas": "92-67-1", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "Benzidine", "cas": "92-87-5", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "4-Chloro-o-Toluidine", "cas": "95-69-2", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "2-Napthylamine", "cas": "91-59-8", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "o-Aminoazotoluene", "cas": "97-56-3", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "2-Amino-4-nitrotoluene", "cas": "99-55-8", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "p-Chloroaniline", "cas": "106-47-8", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "2,4-Diaminoanisole", "cas": "615-05-4", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "4,4 – Diaminodiphenylmethane (4,4 MDA)", "cas": "101-77-9", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "3,3’-Dichlorobenzidine", "cas": "91-94-1", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "3,3-Dimethoxybenzidine", "cas": "119-90-4", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "3,3’-Dimethylbenzidine", "cas": "119-93-7", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "3,3’-Dimethyl-4,4’-diaminodiphenylmethane", "cas": "838-88-0", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "p-Cresidine", "cas": "120-71-8", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "4,4’- Methylene bis(2-chloraniline)", "cas": "101-14-4", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "4,4 Oxydianiline", "cas": "101-80-4", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "4,4’ – Thiodianiline", "cas": "139-65-1", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "o-Toluidine", "cas": "95-53-4", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "2,4 – Toluenediamine", "cas": "95-80-7", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "2,4,5-Trimethylaniline", "cas": "137-17-7", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "2-Methoxyaniline (=o-Anisidine)", "cas": "90-04-0", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "sub", "name": "4-Aminoazobenzene", "cas": "60-09-3", "group": "Azodye /  azocolourants which form one of the aromatic amines"}, {"type": "group", "name": "Adipates"}, {"type": "sub", "name": "Di- or Bis(2-ethyl hexyl) adipate / Dioctyladipate (DEHA or DOA )", "cas": "103-23-1", "group": "Adipates"}, {"type": "sub", "name": "Dibutyladipate", "cas": "105-99-7", "group": "Adipates"}, {"type": "sub", "name": "Di-n-octyladipate", "cas": "123-79-5", "group": "Adipates"}, {"type": "sub", "name": "Diethyl adipate", "cas": "141-28-6", "group": "Adipates"}, {"type": "sub", "name": "Diisobutyladipate", "cas": "141-04-8", "group": "Adipates"}, {"type": "group", "name": "Acrylates"}, {"type": "sub", "name": "ButanediolDiacrylate (BDDA)", "cas": "1070-70-8", "group": "Acrylates"}, {"type": "sub", "name": "Diethylene glycol diacrylate (DEGDA)", "cas": "4074-88-8", "group": "Acrylates"}, {"type": "sub", "name": "Isodecyl acrylate (IDA)", "cas": "1330-61-6", "group": "Acrylates"}, {"type": "sub", "name": "Octyl acrylate (ODA)", "cas": "2499-59-4", "group": "Acrylates"}, {"type": "sub", "name": "Phenoxy ethyl acrylate", "cas": "48145-04-6", "group": "Acrylates"}, {"type": "sub", "name": "Timethylol propane triacrylate (TMPTA)", "cas": "15625-89-5", "group": "Acrylates"}, {"type": "sub", "name": "Dipropylene glycol diacrylate (DPGDA)", "cas": "57472-68-1", "group": "Acrylates"}, {"type": "sub", "name": "1,6 Hexanedioldiacrylate (HDDA)", "cas": "13048-33-4", "group": "Acrylates"}, {"type": "sub", "name": "2-Ethyl hexyl acrylate (2EHA)", "cas": "103-11-7", "group": "Acrylates"}, {"type": "sub", "name": "Mixtures of pentaerythritol tri- and tetra-acrylates (PETA)", "cas": "3524-68-3", "group": "Acrylates"}, {"type": "sub", "name": "Tetraethylene glycol diacrylate (TEGDA)", "cas": "17831-71-9", "group": "Acrylates"}, {"type": "group", "name": "Acrylonitrile"}, {"type": "sub", "name": "Acrylonitrile", "cas": "107-13-1", "group": "Acrylonitrile"}, {"type": "sub", "name": "Polyacrylonitrile", "cas": "25014-41-9", "group": "Acrylonitrile"}, {"type": "group", "name": "Benzophenone and its derivates"}, {"type": "sub", "name": "2-hydroxybenzophenone", "cas": "117-99-7", "group": "Benzophenone and its derivates"}, {"type": "sub", "name": "3-hydroxybenzophenone", "cas": "13020-57-0", "group": "Benzophenone and its derivates"}, {"type": "group", "name": "Bisphenols"}, {"type": "sub", "name": "Bisphenol A (BPA)", "cas": "80-05-7", "group": "Bisphenols"}, {"type": "sub", "name": "Bisphenol F (BPF)", "cas": "620-92-8", "group": "Bisphenols"}, {"type": "sub", "name": "Bisphenol S (BPS)", "cas": "80-09-1", "group": "Bisphenols"}, {"type": "group", "name": "Brominated flame retardants"}, {"type": "sub", "name": "Polybrominated biphenyls (PBBs)*", "cas": "5953-65-1", "group": "Brominated flame retardants"}, {"type": "sub", "name": "Polybrominated diphenyl ether (PBDEs)*", "cas": "32534-81-9", "group": "Brominated flame retardants"}, {"type": "sub", "name": "Tetrabromobisphenol-A (TBBA, TBBPA)", "cas": "79-94-7", "group": "Brominated flame retardants"}, {"type": "sub", "name": "OctaBDE", "cas": "32536-52-0", "group": "Brominated flame retardants"}, {"type": "sub", "name": "Brominated cyclohydrocarbons", "cas": "-", "group": "Brominated flame retardants"}, {"type": "sub", "name": "Decabromodiphenyl ether (Deca-BDE or DeBDE)", "cas": "1163-19-5", "group": "Brominated flame retardants"}, {"type": "sub", "name": "Hexabromocyclododecane (HBCD or HBCDD)", "cas": "25637-99-4", "group": "Brominated flame retardants"}, {"type": "sub", "name": "Tetrabromobisphenol A (TBBPA or TBBP-A)", "cas": "79-94-7", "group": "Brominated flame retardants"}, {"type": "sub", "name": "Brominated polystyrene", "cas": "88497-56-7", "group": "Brominated flame retardants"}, {"type": "sub", "name": "Pentabrominated diphenyl ethers (Penta-BDE)", "cas": "-", "group": "Brominated flame retardants"}, {"type": "sub", "name": "Other Brominated flame retardants", "cas": "-", "group": "Brominated flame retardants"}, {"type": "group", "name": "Chlorinated flame retardants"}, {"type": "sub", "name": "Tris(1-chloro-2-propy) phosphate", "cas": "13674-84-5", "group": "Chlorinated flame retardants"}, {"type": "sub", "name": "Tris(2,3-dichloro-1-propyl) phosphate", "cas": "66108-37-0", "group": "Chlorinated flame retardants"}, {"type": "sub", "name": "Tris(2,3-dibromopropyl) phosphate", "cas": "126-72-7", "group": "Chlorinated flame retardants"}, {"type": "sub", "name": "Other Chlorinated flame retardants", "cas": "-", "group": "Chlorinated flame retardants"}, {"type": "group", "name": "Chloroanisole"}, {"type": "sub", "name": "2,4 – Dichloroanisole", "cas": "553-82-2", "group": "Chloroanisole"}, {"type": "sub", "name": "2,4,6 Tricholoroanisole", "cas": "87-40-1", "group": "Chloroanisole"}, {"type": "sub", "name": "2,3,4,6 Tetrachloroanisole and other derviatives", "cas": "938-86-3", "group": "Chloroanisole"}, {"type": "group", "name": "Chlorophenols"}, {"type": "sub", "name": "Pentachlorophenol", "cas": "87-86-5", "group": "Chlorophenols"}, {"type": "sub", "name": "2,4,5 –trichlorophenol", "cas": "95-95-4", "group": "Chlorophenols"}, {"type": "sub", "name": "6-chloro-O-cresol and its derivatives", "cas": "87-64-9", "group": "Chlorophenols"}, {"type": "group", "name": "Citrates"}, {"type": "sub", "name": "Tributyl citrate", "cas": "77-94-1", "group": "Citrates"}, {"type": "sub", "name": "Acetyltributyl citrate(ATBC)", "cas": "77-90-7", "group": "Citrates"}, {"type": "group", "name": "Epoxy derivatives"}, {"type": "sub", "name": "Bis (hydroeyphenyl) methane bis (2,3 epoxypropyl) ether (BFDGE)", "cas": "39817-09-9", "group": "Epoxy derivatives"}, {"type": "sub", "name": "Novolacglycidyl ethers (NOGE)", "cas": "158163-01-0", "group": "Epoxy derivatives"}, {"type": "sub", "name": "2,2-bis(4(hydroxyphenyl)propane bis(2,3 epoxypropyl) ether (BADGE) and some of its derivatives", "cas": "1675-54-3", "group": "Epoxy derivatives"}, {"type": "sub", "name": "2,3-dihydroxypropyl ether (BADGE, H2O)", "cas": "76002-91-0", "group": "Epoxy derivatives"}, {"type": "sub", "name": "2,3-dihydroxypropyl ether  (BADGE.2, H2O)", "cas": "5581-32-8", "group": "Epoxy derivatives"}, {"type": "sub", "name": "3-chloro-2-hydroxypropyl gylycidyl (BADGE.2 HCL)", "cas": "4809-35-2", "group": "Epoxy derivatives"}, {"type": "sub", "name": "(3-chloro-2-hydroxypropyl ) – 2,3-dihydroxypropyl ether (BADGE. H2O.HCL", "cas": "227947-06-0", "group": "Epoxy derivatives"}, {"type": "sub", "name": "Epoxidised soya bean oil (ESBO)", "cas": "-", "group": "Epoxy derivatives"}, {"type": "sub", "name": "Ethoxylated monoglycerides (EMG)", "cas": "227947-06-0", "group": "Epoxy derivatives"}, {"type": "group", "name": "Epoxy Silanes"}, {"type": "sub", "name": "Glycidyl 3-(trimethoxysilyl)propyl ether,GLYMO", "cas": "2530-83-8", "group": "Epoxy Silanes"}, {"type": "sub", "name": "3-(glycidyloxopropyl) triethoxysilane,GTS", "cas": "2602-34-8", "group": "Epoxy Silanes"}, {"type": "group", "name": "Mineral Oil"}, {"type": "sub", "name": "Mineral oil aromatic hydrocarbons (MOAH)", "cas": "-", "group": "Mineral Oil"}, {"type": "sub", "name": "Mineral Oil saturated hydrocarbons (MOSH)", "cas": "-", "group": "Mineral Oil"}, {"type": "group", "name": "Heavy Metals"}, {"type": "sub", "name": "Antimony (Sb)", "cas": "7440-46-0", "group": "Heavy Metals"}, {"type": "sub", "name": "Aluminium (Al)", "cas": "7429-90-5", "group": "Heavy Metals"}, {"type": "sub", "name": "Arsenic (As)", "cas": "7440-38-2", "group": "Heavy Metals"}, {"type": "sub", "name": "Barium and its compounds", "cas": "-", "group": "Heavy Metals"}, {"type": "sub", "name": "Boron (B)", "cas": "7440-42-8", "group": "Heavy Metals"}, {"type": "sub", "name": "Cadmium and its compounds*", "cas": "-", "group": "Heavy Metals"}, {"type": "sub", "name": "Chromium (Cr)", "cas": "7440-47-3", "group": "Heavy Metals"}, {"type": "sub", "name": "Chromium hexavalent  and its compounds*", "cas": "-", "group": "Heavy Metals"}, {"type": "sub", "name": "Cobalt (Co)", "cas": "7440-48-4", "group": "Heavy Metals"}, {"type": "sub", "name": "Copper (Cu)", "cas": "7440-50-8", "group": "Heavy Metals"}, {"type": "sub", "name": "Copper (Cu)", "cas": "7440-50-8", "group": "Heavy Metals"}, {"type": "sub", "name": "Iron (Fe)", "cas": "7439-89-6", "group": "Heavy Metals"}, {"type": "sub", "name": "Lead and its compounds*", "cas": "-", "group": "Heavy Metals"}, {"type": "sub", "name": "Magnesium (Mg)", "cas": "7439-95-4", "group": "Heavy Metals"}, {"type": "sub", "name": "Manganese (Mn)", "cas": "7439-96-5", "group": "Heavy Metals"}, {"type": "sub", "name": "Mercury  and its compounds*", "cas": "-", "group": "Heavy Metals"}, {"type": "sub", "name": "Molybdenum (Mo)", "cas": "7439-98-7", "group": "Heavy Metals"}, {"type": "sub", "name": "Nikel (Ni)", "cas": "7440-02-0", "group": "Heavy Metals"}, {"type": "sub", "name": "Lithium", "cas": "7439-93-2", "group": "Heavy Metals"}, {"type": "sub", "name": "Selenium (Se)", "cas": "7782-49-2", "group": "Heavy Metals"}, {"type": "sub", "name": "Silver (Ag)", "cas": "7440-22-4", "group": "Heavy Metals"}, {"type": "sub", "name": "Strontium (Sr)", "cas": "7440-24-6", "group": "Heavy Metals"}, {"type": "sub", "name": "Tin (Sn)", "cas": "7440-31-5", "group": "Heavy Metals"}, {"type": "sub", "name": "Organic tin", "cas": "-", "group": "Heavy Metals"}, {"type": "sub", "name": "Titanium dioxide", "cas": "13463-67-7", "group": "Heavy Metals"}, {"type": "sub", "name": "Zinc (Zn)", "cas": "7440-66-6", "group": "Heavy Metals"}, {"type": "group", "name": "Perfluoroalkylated substances (PFASs)"}, {"type": "sub", "name": "Perflorooctanesulfonate acid (PFOS)", "cas": "1763-23-1", "group": "Perfluoroalkylated substances (PFASs)"}, {"type": "sub", "name": "Perfluorooctanoic acid (PFOA)", "cas": "335-67-1", "group": "Perfluoroalkylated substances (PFASs)"}, {"type": "sub", "name": "Perfluorononanoic acid (PFNA)", "cas": "375-95-1", "group": "Perfluoroalkylated substances (PFASs)"}, {"type": "sub", "name": "Perfluorobutanoic acid (PFBA)", "cas": "375-22-4", "group": "Perfluoroalkylated substances (PFASs)"}, {"type": "sub", "name": "Perfluoro-alkyl phosphate esters (PAPs)", "cas": "57677-95-9; 57678-01-0;678-41-1;57678-03-2", "group": "Perfluoroalkylated substances (PFASs)"}, {"type": "sub", "name": "Perfluorinated carboxylic acids", "cas": "375-22-4; 307-24-4; 375-85-9; 335-67-1; 375-95-1; 335-76-2; 4234-23-5; 307-55-1; 72629-94-8; 376-06-7", "group": "Perfluoroalkylated substances (PFASs)"}, {"type": "group", "name": "Polychlorinated compounds"}, {"type": "sub", "name": "Polychlorinated biphenyls (PCBs)  (all isomers and cogeners)", "cas": "1336-36-3", "group": "Polychlorinated compounds"}, {"type": "sub", "name": "Polychlorinated terphenyls (PCTs)", "cas": "61788-33-8", "group": "Polychlorinated compounds"}, {"type": "group", "name": "Photo-initiators"}, {"type": "sub", "name": "2-Isopropyl thioxanthone (2-ITX)", "cas": "5495-84-1", "group": "Photo-initiators"}, {"type": "sub", "name": "4-isopropyl 9H-thioxanthone (4-ITX)", "cas": "83846-86-0", "group": "Photo-initiators"}, {"type": "sub", "name": "Benzophenone", "cas": "119-61-9", "group": "Photo-initiators"}, {"type": "sub", "name": "2-Methyl benzophenone", "cas": "131-58-8", "group": "Photo-initiators"}, {"type": "sub", "name": "4-Methyl benzophenone", "cas": "134-84-9", "group": "Photo-initiators"}, {"type": "sub", "name": "2,4,6-trimethylbenzo phenone", "cas": "954-16-5", "group": "Photo-initiators"}, {"type": "sub", "name": "2-(Dimethyamino)ethyl benzoate", "cas": "-", "group": "Photo-initiators"}, {"type": "sub", "name": "2-hydroxy 2-methyl propiophenone", "cas": "7473-98-5", "group": "Photo-initiators"}, {"type": "sub", "name": "1-hydroxycyclohexyl phenylketone", "cas": "947-19-3", "group": "Photo-initiators"}, {"type": "sub", "name": "2,2 Dimethoxy 2-phenyl acetophenone", "cas": "24650-42-8", "group": "Photo-initiators"}, {"type": "sub", "name": "2-Methyl 4’-(methylthio) 2- morpholino-propiophenone", "cas": "71868-10-5", "group": "Photo-initiators"}, {"type": "sub", "name": "2,4-Diethy 9h-thioxanthen-9-one", "cas": "82799-44-8", "group": "Photo-initiators"}, {"type": "sub", "name": "Diphenyl (2,4,6-trimethyl benzoyl) phosphine", "cas": "75980-60-8", "group": "Photo-initiators"}, {"type": "sub", "name": "4-Hydroxybenzophenone", "cas": "1137-42-4", "group": "Photo-initiators"}, {"type": "sub", "name": "4-methylbenzophenone", "cas": "134-84-9", "group": "Photo-initiators"}, {"type": "sub", "name": "4,4 Tetramethydiaminobenzophenone", "cas": "90-94-8", "group": "Photo-initiators"}, {"type": "group", "name": "Phthalates"}, {"type": "sub", "name": "Butyl Benzyl Phthalate (BBP)*", "cas": "85-68-7", "group": "Phthalates"}, {"type": "sub", "name": "Di-isobutyl Phthalate (DiBP)*", "cas": "84-69-5", "group": "Phthalates"}, {"type": "sub", "name": "Diethyl Hexyl Phthalate (DEHP)*", "cas": "117-81-7", "group": "Phthalates"}, {"type": "sub", "name": "Di-butylphthalate (DBP)*", "cas": "84-74-2", "group": "Phthalates"}, {"type": "sub", "name": "Castor oil phthalate (hydrogenated)", "cas": "-", "group": "Phthalates"}, {"type": "sub", "name": "Castor oil phthalate with adipic acid and fumaric acid-diethylene glycol", "cas": "-", "group": "Phthalates"}, {"type": "sub", "name": "Di-isononyl phthalate (DINP)", "cas": "28553-12-0 / 68515-48-0", "group": "Phthalates"}, {"type": "sub", "name": "Diethyl phthalate (DEP)", "cas": "84-66-2", "group": "Phthalates"}, {"type": "sub", "name": "Di-iso-butyl phthalate", "cas": "-", "group": "Phthalates"}, {"type": "sub", "name": "Di-iso-heptyl phthalate", "cas": "-", "group": "Phthalates"}, {"type": "sub", "name": "Di-iso-octyl phthalate (DIOP)", "cas": "27554-26-3", "group": "Phthalates"}, {"type": "sub", "name": "Di-iso-decyl phthalate(DIDP)", "cas": "26761-40-0", "group": "Phthalates"}, {"type": "sub", "name": "Diisophenyl phthalate (DiPP)", "cas": "605-50-5", "group": "Phthalates"}, {"type": "sub", "name": "Dicyclo-hexyl phthalate (DCHP)", "cas": "84-61-7", "group": "Phthalates"}, {"type": "sub", "name": "Di-methyl-cyclo-hexyl phthalate (DMCHP)", "cas": "1322-94-7", "group": "Phthalates"}, {"type": "sub", "name": "Di-methoxyl-ethyl-phthalate (DMEP)", "cas": "117-82-8", "group": "Phthalates"}, {"type": "sub", "name": "Dimethyl phthalate (DMP)", "cas": "131-11-3", "group": "Phthalates"}, {"type": "sub", "name": "Diallyl phthalate", "cas": "131-17-9", "group": "Phthalates"}, {"type": "sub", "name": "Dioctyl phthalate (DNOP)", "cas": "117-84-0", "group": "Phthalates"}, {"type": "sub", "name": "Diphentyl phthalate (DPP)", "cas": "131-18-0", "group": "Phthalates"}, {"type": "sub", "name": "Di-n-nonyl phthalate (DNP)", "cas": "84-76-4", "group": "Phthalates"}, {"type": "sub", "name": "Di-(2-butoxyethyl) phthalate (DBEP)", "cas": "117-83-9", "group": "Phthalates"}, {"type": "sub", "name": "Di-n-butyl phthalate (DnBP)", "cas": "84-74-2", "group": "Phthalates"}, {"type": "sub", "name": "Di-n-decyl phthalate", "cas": "84-77-5", "group": "Phthalates"}, {"type": "sub", "name": "Di-n-hexyl phthalate", "cas": "84-75.3", "group": "Phthalates"}, {"type": "sub", "name": "Di-n-octyl phthalate", "cas": "117-84-0", "group": "Phthalates"}, {"type": "sub", "name": "Di-n-pentyl phthalate", "cas": "131-18-0", "group": "Phthalates"}, {"type": "sub", "name": "Di-n-propyl phthalate", "cas": "131-16-8", "group": "Phthalates"}, {"type": "sub", "name": "Diphenylguanidine phthalate", "cas": "17573-13-6", "group": "Phthalates"}, {"type": "sub", "name": "Dioctyl phthalate", "cas": "117-81-7", "group": "Phthalates"}, {"type": "sub", "name": "Ethyl phthalyl ethyl glycolate", "cas": "84-72-0", "group": "Phthalates"}, {"type": "sub", "name": "Methyl phthalyl ethyl glycolate", "cas": "85-71-2", "group": "Phthalates"}, {"type": "sub", "name": "N-amyl n-decyl phthalate", "cas": "-", "group": "Phthalates"}, {"type": "sub", "name": "N-butyl n-decyl phthalate", "cas": "89-19-0", "group": "Phthalates"}, {"type": "sub", "name": "N-butyl n-octyl phthalate", "cas": "84-78-6", "group": "Phthalates"}, {"type": "sub", "name": "N-octyl n-decyl phthalate", "cas": "119-07-3", "group": "Phthalates"}, {"type": "group", "name": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Anthracene", "cas": "120-12-7", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Benz(a)anthracen", "cas": "56-55-3", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Benzo(a) pyren", "cas": "50-32-8", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Benzo(b)fluoranthen", "cas": "205-99-2", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Benzo(e) pyren", "cas": "192-97-2", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Benzo(ghi)perylen", "cas": "191-24-2", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Benzo(j)fluoranthen", "cas": "205-82-3", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Benzo(k)fluoranthen", "cas": "207-08-9", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Chrysen", "cas": "218-01-9", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Dibenz(a,h)anthracen", "cas": "53-70-3", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Acenaphthen", "cas": "83-32-9", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Acenaphthylen", "cas": "208-96-8", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Fluoranthen", "cas": "206-44-0", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Napthalen", "cas": "91-20-3", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Pyren", "cas": "129-00-0", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "sub", "name": "Anthraquinone", "cas": "84-65-1", "group": "Polycyclic aromatic hydrocarbons (PAHs)"}, {"type": "group", "name": "Polyvinyl Chloride and its copolymers"}, {"type": "sub", "name": "Poly Vinyl Chloride  and PVC blends", "cas": "9002-86-2", "group": "Polyvinyl Chloride and its copolymers"}, {"type": "sub", "name": "Polyvinylidene Chloride (PVDC)", "cas": "9002-85-1", "group": "Polyvinyl Chloride and its copolymers"}, {"type": "sub", "name": "PVC Copolymers", "cas": "-", "group": "Polyvinyl Chloride and its copolymers"}, {"type": "sub", "name": "Other Polyvinyl chlorides", "cas": "-", "group": "Polyvinyl Chloride and its copolymers"}, {"type": "group", "name": "Sebacates"}, {"type": "sub", "name": "Dimethyl sebacate", "cas": "106-79-6", "group": "Sebacates"}, {"type": "sub", "name": "Diethysebacate", "cas": "110-40-7", "group": "Sebacates"}, {"type": "sub", "name": "Dibutylsebacate", "cas": "109-43-3", "group": "Sebacates"}, {"type": "sub", "name": "Di-or Bis(2-ethyl hexyl) sebacate / Dioctylsebacate", "cas": "122-62-3", "group": "Sebacates"}, {"type": "group", "name": "Solvents"}, {"type": "sub", "name": "1-methoxy-2-propylacetate", "cas": "108-65-6", "group": "Solvents"}, {"type": "sub", "name": "1-Pentanol", "cas": "71-41-0", "group": "Solvents"}, {"type": "sub", "name": "2-Ethoxyethanol (Ethyl glycol)", "cas": "110-80-5", "group": "Solvents"}, {"type": "sub", "name": "2-Ethyl-1-hexanol", "cas": "104-76-7", "group": "Solvents"}, {"type": "sub", "name": "2-Methoxyethanol (Methyl glycol)", "cas": "109-86-4", "group": "Solvents"}, {"type": "sub", "name": "Acetaldehyde", "cas": "75-07-0", "group": "Solvents"}, {"type": "sub", "name": "Acrylamide", "cas": "79-06-1", "group": "Solvents"}, {"type": "sub", "name": "Benzene", "cas": "71-43-2", "group": "Solvents"}, {"type": "sub", "name": "Butoxypropanol", "cas": "5131-66-8", "group": "Solvents"}, {"type": "sub", "name": "Butoxypropoxy propane propanol", "cas": "29911-28-2", "group": "Solvents"}, {"type": "sub", "name": "Butyl diglycol", "cas": "112-34-5", "group": "Solvents"}, {"type": "sub", "name": "Butyl glycol", "cas": "111-76-2", "group": "Solvents"}, {"type": "sub", "name": "Butyl glycol acetate", "cas": "112-07-2", "group": "Solvents"}, {"type": "sub", "name": "Cyclohexane", "cas": "110-82-7", "group": "Solvents"}, {"type": "sub", "name": "Diethylene glycol", "cas": "111-46-6", "group": "Solvents"}, {"type": "sub", "name": "Ethanediol", "cas": "107-21-1", "group": "Solvents"}, {"type": "sub", "name": "Ethanol", "cas": "64-17-5", "group": "Solvents"}, {"type": "sub", "name": "Ethyl chloride", "cas": "75-00-3", "group": "Solvents"}, {"type": "sub", "name": "Ethyl diglycol", "cas": "111-90-0", "group": "Solvents"}, {"type": "sub", "name": "Ethylbenzene", "cas": "100-41-4", "group": "Solvents"}, {"type": "sub", "name": "Ethylene oxide", "cas": "75-21-8", "group": "Solvents"}, {"type": "sub", "name": "Formaldehyde", "cas": "50-00-0", "group": "Solvents"}, {"type": "sub", "name": "Hexachlorobenzene", "cas": "118-74-1", "group": "Solvents"}, {"type": "sub", "name": "Hexanol", "cas": "111-27-3", "group": "Solvents"}, {"type": "sub", "name": "Hexylene glycol", "cas": "107-41-5", "group": "Solvents"}, {"type": "sub", "name": "Methanol", "cas": "67-56-1", "group": "Solvents"}, {"type": "sub", "name": "Methyl chloride", "cas": "74-87-3", "group": "Solvents"}, {"type": "sub", "name": "Methyl Ethyl Ketone (MEK)", "cas": "78-93-3", "group": "Solvents"}, {"type": "sub", "name": "Methyl Isobutyl Ketone (MiBK)", "cas": "108-10-1", "group": "Solvents"}, {"type": "sub", "name": "Methyl-2-pyrrolidinone", "cas": "872-50-4", "group": "Solvents"}, {"type": "sub", "name": "Methylene chloride", "cas": "75-09-2", "group": "Solvents"}, {"type": "sub", "name": "Monochlorobenzene", "cas": "108-90-7", "group": "Solvents"}, {"type": "sub", "name": "Nitrates", "cas": "14797-55-8", "group": "Solvents"}, {"type": "sub", "name": "N-octanol", "cas": "111-87-5", "group": "Solvents"}, {"type": "sub", "name": "Perchlorate", "cas": "14797-73-0", "group": "Solvents"}, {"type": "sub", "name": "Toluene", "cas": "108-88-3", "group": "Solvents"}, {"type": "sub", "name": "Triethylene glycol", "cas": "112-27-6", "group": "Solvents"}, {"type": "sub", "name": "Vinylidene chloride (VDC)", "cas": "75-35-4", "group": "Solvents"}, {"type": "sub", "name": "Xylene mixture of isomers", "cas": "1330-20-7", "group": "Solvents"}, {"type": "sub", "name": "Glycol ethers", "cas": "111109-77-4", "group": "Solvents"}, {"type": "group", "name": "Regulation 1272/2008/EC Annex VI"}, {"type": "sub", "name": "Butylated hydroxyl anisole (BHA)", "cas": "25013-16-5", "group": "Regulation 1272/2008/EC Annex VI"}, {"type": "sub", "name": "Butylatedhydroxy toluene (BHT)", "cas": "128-37-0", "group": "Regulation 1272/2008/EC Annex VI"}, {"type": "sub", "name": "Triclosan", "cas": "3380-34-5", "group": "Regulation 1272/2008/EC Annex VI"}, {"type": "sub", "name": "Vinyl chloride monomer (VCM)", "cas": "75-01-4", "group": "Regulation 1272/2008/EC Annex VI"}, {"type": "sub", "name": "2-(3,5-Di-tert-butyl-2-hyroxyphenyl)benzotriazole", "cas": "3846-71-7", "group": "Regulation 1272/2008/EC Annex VI"}, {"type": "sub", "name": "2-Ethylhexanoic  Acid (2-EHA)", "cas": "149-57-5", "group": "Regulation 1272/2008/EC Annex VI"}, {"type": "sub", "name": "Antracene oil", "cas": "90640-85", "group": "Regulation 1272/2008/EC Annex VI"}, {"type": "sub", "name": "Other (Please specify)", "cas": "", "group": "Regulation 1272/2008/EC Annex VI"}, {"type": "group", "name": "Organotin derivatives"}, {"type": "sub", "name": "Dibutyltin (DBT)", "cas": "-", "group": "Organotin derivatives"}, {"type": "sub", "name": "Tributyltin (TBT)", "cas": "-", "group": "Organotin derivatives"}, {"type": "sub", "name": "Monobutyltin (MBT)", "cas": "-", "group": "Organotin derivatives"}, {"type": "sub", "name": "Alkyltin", "cas": "-", "group": "Organotin derivatives"}, {"type": "sub", "name": "Other organotin compounds", "cas": "-", "group": "Organotin derivatives"}, {"type": "group", "name": "Others"}, {"type": "sub", "name": "1,1,1-Trichlorofluoromethane", "cas": "75-69-4", "group": "Others"}, {"type": "sub", "name": "2,2,4-Trimethyl-1,3-pentanediol", "cas": "6846-50-0", "group": "Others"}, {"type": "sub", "name": "2,4-di-tert-butylphenol", "cas": "96-76-4", "group": "Others"}, {"type": "sub", "name": "2,4-Pentanedione", "cas": "123-54-6", "group": "Others"}, {"type": "sub", "name": "2-Ethylhexyl diphenyl phosphate", "cas": "1241-94-7", "group": "Others"}, {"type": "sub", "name": "2-Ethylhexyl-4-Dimethylaminobenzonate", "cas": "21245-02-3", "group": "Others"}, {"type": "sub", "name": "2-methoxypropanol (1PG2ME)", "cas": "1589-47-5", "group": "Others"}, {"type": "sub", "name": "2-methoxypropyl acetate (1PG2MEA)", "cas": "70657-70-4", "group": "Others"}, {"type": "sub", "name": "2-Methyloxirane or Propylene oxide", "cas": "75-56-9", "group": "Others"}, {"type": "sub", "name": "4-Hydroxyanisole", "cas": "150-76-5", "group": "Others"}, {"type": "sub", "name": "Amines (Monoethanolamine, Diethanolamine, Triethanolamine)", "cas": "-", "group": "Others"}, {"type": "sub", "name": "Asbestos", "cas": "1332-21-4", "group": "Others"}, {"type": "sub", "name": "Aspartame", "cas": "22839-47-0", "group": "Others"}, {"type": "sub", "name": "Azodicarbonamide or semi-carbazide compounds", "cas": "123-77-3", "group": "Others"}, {"type": "sub", "name": "Bromoanisoles", "cas": "104-92-7, 2398-37-0, 578-57-4", "group": "Others"}, {"type": "sub", "name": "Bromophenols derivatives", "cas": "-", "group": "Others"}, {"type": "sub", "name": "Cellulose acetate", "cas": "9004-35-7", "group": "Others"}, {"type": "sub", "name": "Chlorine bleach", "cas": "-", "group": "Others"}, {"type": "sub", "name": "Chlorohydrins", "cas": "-", "group": "Others"}, {"type": "sub", "name": "Cyanuric acid", "cas": "108-80-5", "group": "Others"}, {"type": "sub", "name": "Di-Cyan-diamide", "cas": "461-58-5", "group": "Others"}, {"type": "sub", "name": "Di-isononyl-cyclohexane-1,2-dicarboxylate", "cas": "166412-78-8", "group": "Others"}, {"type": "sub", "name": "Dioxins and furans", "cas": "1746-01-6", "group": "Others"}, {"type": "sub", "name": "Ethanolamines (MEA, DEA, TEA)", "cas": "-", "group": "Others"}, {"type": "sub", "name": "Flupentiofenox", "cas": "1472050-04-6", "group": "Others"}, {"type": "sub", "name": "Gluten", "cas": "-", "group": "Others"}, {"type": "sub", "name": "Lanolin", "cas": "8006-54-0", "group": "Others"}, {"type": "sub", "name": "Melamine", "cas": "108-78-1", "group": "Others"}, {"type": "sub", "name": "Mica (SiO2, Al2CO3, K2O, Fe2O3, MgO)", "cas": "-", "group": "Others"}, {"type": "sub", "name": "Mono sodium Glutamate (MSG)", "cas": "142-47-2", "group": "Others"}, {"type": "sub", "name": "Mono, Di or Tri Styrenated Phenol (SP)", "cas": "-", "group": "Others"}, {"type": "sub", "name": "Mycotoxins", "cas": "-", "group": "Others"}, {"type": "sub", "name": "Medium chain chlorinated paraffins (MCCPs)", "cas": "-", "group": "Others"}, {"type": "sub", "name": "N,N-bis(2-hydroxyethyl)alkyl (C8-C18) amine", "cas": "-", "group": "Others"}, {"type": "sub", "name": "N,N-bis(2-hydroxyethyl)alkyl (C8-C18) amine hydrochlorides", "cas": "-", "group": "Others"}, {"type": "sub", "name": "Natural rubber or Natural rubber Latex", "cas": "-", "group": "Others"}, {"type": "sub", "name": "N-Ethyl-p-toluenesulfonamide", "cas": "80-39-7", "group": "Others"}, {"type": "sub", "name": "Nitrosamine", "cas": "35576-91-1", "group": "Others"}, {"type": "sub", "name": "Paraben", "cas": "-", "group": "Others"}, {"type": "sub", "name": "Phenol, Isopropylated phosphate (PIP)", "cas": "-", "group": "Others"}, {"type": "sub", "name": "Sodium Erythorbate", "cas": "6381-77-7", "group": "Others"}, {"type": "sub", "name": "Styrene & Polystyrene", "cas": "57-56-7; 9003-53-6", "group": "Others"}, {"type": "sub", "name": "Talc", "cas": "-", "group": "Others"}, {"type": "sub", "name": "Tetrabromobisphenol A (TBBP-A)", "cas": "-", "group": "Others"}, {"type": "sub", "name": "Tertbutylhydroxyquinone (TBHQ)", "cas": "1948-33-0", "group": "Others"}, {"type": "sub", "name": "Titanium acetyl acetonate (TAA)", "cas": "108-88-3", "group": "Others"}, {"type": "sub", "name": "Tricresyl phosphate", "cas": "1330-78-5", "group": "Others"}];
+const ALLERGENS  = ["Peanuts (including peanut butter, flour)", "Tree Nuts (including almond, beech, Brazil, butternut, cashew, chestnut, Chinquapin, coconut, Filbert/hazelnut, ginko, hickory, lichee, macadamia/bush, pecan, pine/pinon, pili, pistachio, sheanut, walnut)", "Milk (including butter, casein, cheese, curds, whey, cream, custard, pudding, sodium caseinate, sour cream, yogurt)", "Eggs (inc. mayonnaise, meringue, egg whites)", "Wheat/Gluten/Gliaden (including grains such as common wheat, durum wheat , club wheat, spelt, semolina, Einkorn, emmer, kamut, and triticale;  flour, bran, cereal extracts, cracker meal, farina, graham flour, barley and malt, wheat germ, wheat gluten, wheat starch, semolina, rye and oats)", "Soy (inc. miso and tofu but not soy oil)", "Fish (Mackerel, Salmon)", "Shellfish & Crustaceans (shrimp, crab, lobster, oyster, clam, scallops, crayfish, prawn)", "Sulphur dioxide & Sulfites (must be declared on the label if they are present in the product at higher than 10 ppm)", "Food Colors (e.g. FD&C Yellow 5 requires label declaration)", "Gelatin, Gluten", "Mustards & seeds", "Corn", "Cottonseed flour", "Bromated flour", "Chocolate", "Lupin", "Celery/Vegetables and other foods of the umbellifera family", "Sesame seeds", "Molluscs", "Squid/ Cuttlefish", "Beef, Chicken, Pork and product thereof", "Starches", "Autolyzed yeast", "Tocopherols (Vit. E)", "Hydrolyzed Plant Protein/Hydrolyzed Vegetable Protein", "Nitrates", "Tartrazine", "Antibiotics", "Pesticides and Fungicides", "Aspartame / E951", "Tallow derived additives", "(Commonly marketed under names NutraSweet™ and Equal™)"];
+const REGULATIONS = [{"type": "group", "name": "Regulations"}, {"type": "reg", "no": 1, "name": "Regulation (EC) No 1935/2004 Materials and articles intended to come into contact with food"}, {"type": "reg", "no": 2, "name": "Regulation (EC) No 2023/2006/EC- Good Manufacturing Practice for materials and articles intended to come into contact with food"}, {"type": "reg", "no": 3, "name": "Regulation (EC) No 10/2011/EC Overall, Dual Use Additives & Specific Migration Limit (SML) requirements"}, {"type": "reg", "no": 4, "name": "CLP Regulation (EC) No 1272/2008 as Carcinogenic, Mutagenic, or toxic for Reproduction (CMR)"}, {"type": "reg", "no": 5, "name": "Regulation (EU) 2022/1616 on recycled plastic materials and articles intended to come into contact with foods"}, {"type": "reg", "no": 6, "name": "Directive No. 2002/72/EC relating to plastic materials and articles intended to come into contact with foodstuffs"}, {"type": "reg", "no": 7, "name": "Resolution AP(89)1 on the use of colourants in plastic materials coming into contact with food"}, {"type": "reg", "no": 8, "name": "Regulation (EU) No. 1223/2009 EU Cosmetics Fragrance allergens included on Annex III"}, {"type": "reg", "no": 9, "name": "Regulation (EU) No. 1895/2005 on the restriction of use of certain epoxy derivatives in materials and articles intended to come into contact with food"}, {"type": "reg", "no": 10, "name": "21 CFR 174.5: General provisions applicable to indirect food additives"}, {"type": "reg", "no": 11, "name": "21 CFR 170.3(i): Definitions (Safe or safety)"}, {"type": "reg", "no": 12, "name": "21 CFR § 175.105: Adhesives"}, {"type": "reg", "no": 13, "name": "21 CFR § 175.300: Adhesives and components of coatings"}, {"type": "reg", "no": 14, "name": "21 CFR § 176.170(c): Paper and paperboard components"}, {"type": "reg", "no": 15, "name": "21 CFR § 177.1210: Closures with sealing gaskets for food containers"}, {"type": "reg", "no": 16, "name": "21 CFR § 177.1010(a)(2): Acrylic and modified acrylic plastics, semirigid and rigid"}, {"type": "reg", "no": 17, "name": "21 CFR § 181.22: Certain substances employed in the manufacture of food-packaging materials (incl. 21 CFR § 181.23 – 181.30)"}, {"type": "reg", "no": 18, "name": "GB9685-2016 The Hygienic Standards for Uses of Additives in Food Containers and Packaging Materials."}, {"type": "reg", "no": 19, "name": "GB4806.1-2016  Food Contact Material & Articles General Safety Requirement"}, {"type": "reg", "no": 20, "name": "GB4806.6-2016 National Food Safety Standard : Food Contact Resins"}, {"type": "reg", "no": 21, "name": "GB4806.7-2016 National Food Safety Standard: Plastic Materials and Products"}, {"type": "reg", "no": 22, "name": "GB31603-2015 The National Food Safety Standard for General Health Code for Production of Food-contacted Material and Products."}, {"type": "reg", "no": 23, "name": "GB31604.8-2021 National Food Safety Standard Food Contact Materials and Articles Determination of Overall Migration"}, {"type": "reg", "no": 24, "name": "GB1886.174 National Food Safety Standard Food Additive Enzymes for Food Industry"}, {"type": "reg", "no": 25, "name": "Food and Drug Regulations (C.R.C., c.870)"}, {"type": "reg", "no": 26, "name": "Decree 15/2018/ND-CP on Law of Food Safety"}, {"type": "reg", "no": 27, "name": "Circular 24/2019/TT-BYT regulation on food additives"}, {"type": "reg", "no": 28, "name": "BPOM Regulation No. 20/2019 &quot;Nomor 20 tahun 2019 tentang kemasan pangan&quot; on Packging and container regulation"}, {"type": "reg", "no": 29, "name": "BPOM Regulations No. 11/2019 on Food Additive Information on Food Labels and Advertising"}, {"type": "reg", "no": 30, "name": "Food Regulations 1985"}, {"type": "reg", "no": 31, "name": "Republic Act 10611(RA 10611)  on The Food Safety Act"}, {"type": "reg", "no": 32, "name": "SALE OF FOOD ACT (CHAPTER 283) Food (Amendment) Regulations 2019"}, {"type": "reg", "no": 33, "name": "Regulation (EC) No 1907/2006 (REACH regulation) Note: Please provide REACH registration number."}, {"type": "reg", "no": 34, "name": "Genetically Modified Organisms (GMO)"}, {"type": "reg", "no": 35, "name": "Regulation (EU) 2019/1021 on persistent organic pollutants (POPs)"}, {"type": "reg", "no": 36, "name": "EU Commission Decision 2009/251/EC: Biocides and fungicides including Dimethyl fumarate"}, {"type": "reg", "no": 37, "name": "Conflict Minerals regulations:Gold (along with the 3Ts) , Tin, Tantalum, Tungsten and Mica"}, {"type": "reg", "no": 38, "name": "Coalition of Northeastern Governors (CONEG)"}, {"type": "reg", "no": 39, "name": "Directive 2000/53/EC  End of Life Vehicle (ELV) - Heavy metals"}, {"type": "reg", "no": 40, "name": "Directive 2012/19/EU on Waste Electrical and Electronic Equipment (WEEE)"}, {"type": "reg", "no": 41, "name": "Directive 94/62/EC on Packaging and Packaging Waste (Lead, Cadmium, Mercury and Hexavalent Chromium)"}, {"type": "reg", "no": 42, "name": "Directive 2009/48/EC on the Safety of Toys"}, {"type": "reg", "no": 43, "name": "Directive (EU) 2015/863 amending Annex II to Directive 2011/65/EU (RoHS)"}, {"type": "reg", "no": 44, "name": "Proposition 65: California's Safe Drinking Water and Toxic Enforcement Act of 1986"}, {"type": "reg", "no": 45, "name": "Regulation (EC) No 1005/2009 and the Montreal Protocol Substances that deplete the ozone layer"}, {"type": "reg", "no": 46, "name": "Substances of Very High Concern (SVHC) 242 substances"}, {"type": "reg", "no": 47, "name": "Thailand Hazardous Substances Act B.E. 2562 (2019)"}, {"type": "reg", "no": 48, "name": "Absence of any prohibited or restricted substances listed in the List of Hazardous Substances (No.7) B.E. 2565 (2022)"}, {"type": "reg", "no": 49, "name": "Thailand Ministry of Public Health Notification. No. 295 B.E.2548 (2005)"}, {"type": "reg", "no": 50, "name": "GHS / CLP Regulation 1272/2008 and its amendment Annex VI, Annex VII relative to substances classified as CMR 1A, 1B or 2."}, {"type": "reg", "no": 51, "name": "Regulation 1223/2009/EC Annex II or III of Cosmetic"}, {"type": "reg", "no": 52, "name": "Regulation (EU) No 528/2012 and its amendment which concerns the use of biocidal products."}, {"type": "reg", "no": 53, "name": "ZDHC Manufacturing Restricted Substance List (MRSL) V 4.0"}, {"type": "reg", "no": 54, "name": "Chemical (Management and Safety) Rules, “India- REACH” and 750 Substances listed in Schedule II."}, {"type": "reg", "no": 55, "name": "chemSHERPA® (V2R1.00.0)"}, {"type": "reg", "no": 56, "name": "Sony Standard (SS—00259); the 22nd edition of the SS-00259 for General Use was released on May 01, 2024, Annex A to Annex F."}, {"type": "reg", "no": 57, "name": "Panasonic Group Chemical Substances Management Rank Guidelines Ver.14"}, {"type": "reg", "no": 58, "name": "EU commission 2011/696/EU - Nanomaterial and its amendment"}, {"type": "reg", "no": 59, "name": "Regulation (EU) 2024/858 and Regulation (EC) No 1223/2009 on Cosmetic Products (Annex II & Annex III)"}, {"type": "reg", "no": 60, "name": "UK REACH Authorisation List (Annex 14)"}, {"type": "reg", "no": 61, "name": "The Global Automotive Declarable Substance List (GADSL)  (GADSL REFERENCE LIST 2024 Version 1.0, 1-Feb-2024)"}, {"type": "reg", "no": 62, "name": "European Standard EN71-3:2019+A2:2024 Safety of toys - Part 3: Migration of certain elements"}, {"type": "reg", "no": 63, "name": "TSCA Section 6(h)"}, {"type": "reg", "no": 64, "name": "Chemical Weapons Convention (Annex on chemicals)"}, {"type": "reg", "no": 65, "name": "Annex II of Directive 2009/48/EC and its amendment"}, {"type": "reg", "no": 66, "name": "Regulation (EC) No 2073/2005 on microbiological criteria for foodstuffs"}];
+
+// ═══════════════════════════════════════════════════════════
+// TAB NAVIGATION
+// ═══════════════════════════════════════════════════════════
+let currentTab = 0;
+function showTab(idx) {
+  document.querySelectorAll('.panel').forEach((p,i) => p.classList.toggle('active', i===idx));
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  currentTab = idx;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function nextTab(fromIdx) {
+  if (fromIdx===1 && !validateTab1()) return;
+  showTab(fromIdx+1);
+}
+
+// ═══════════════════════════════════════════════════════════
+// BUILD TABLES
+// ═══════════════════════════════════════════════════════════
+function buildChem() {
+  const tb = document.getElementById('chemBody');
+  for (let i=1;i<=10;i++) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="row-num">${i}</td>
+      <td><input type="text" name="chem_name_${i}" placeholder="Chemical / Generic Name"></td>
+      <td><input type="text" name="chem_cas_${i}" placeholder='CAS RN® or "Yes"'></td>
+      <td><input type="number" name="chem_qty_${i}" min="0" max="100" step="0.01" placeholder="0" oninput="calcTotal()" style="width:85px;text-align:right"></td>
+      <td><input type="text" name="chem_rem_${i}" placeholder="Remark"></td>`;
+    tb.appendChild(tr);
+  }
+}
+
+function calcTotal() {
+  let t=0;
+  for(let i=1;i<=10;i++) {
+    const v=parseFloat(document.querySelector(`[name="chem_qty_${i}"]`)?.value||0);
+    if(!isNaN(v)) t+=v;
+  }
+  t=Math.round(t*100)/100;
+  document.getElementById('chemTotal').value=t+'%';
+  document.getElementById('totalVal').textContent=t;
+  document.getElementById('totalWarn').style.display=(t>0&&t!==100)?'flex':'none';
+}
+
+function buildInv() {
+  const tb = document.getElementById('invBody');
+  const opts=['','Listed','Not Listed','N/A','Confidential'];
+  for(let i=1;i<=8;i++) {
+    const tr=document.createElement('tr');
+    const sels=Array.from({length:15},(_,j)=>`<td><select name="inv_${i}_${j}">${opts.map(o=>`<option>${o}</option>`).join('')}</select></td>`).join('');
+    tr.innerHTML=`<td>${i}</td>${sels}`;
+    tb.appendChild(tr);
+  }
+}
+
+function buildRest() {
+  const tb = document.getElementById('restBody');
+  const opts=['','YES','NO'];
+  RESTRICTED.forEach((r,i) => {
+    const tr=document.createElement('tr');
+    if(r.type==='group') {
+      tr.className='rest-group-hdr';
+      tr.dataset.group=r.name;
+      tr.innerHTML=`<td colspan="6">${r.name}</td>`;
+    } else {
+      tr.dataset.name=(r.name+' '+r.cas).toLowerCase();
+      tr.dataset.group=(r.group||'').toLowerCase();
+      tr.innerHTML=`
+        <td><div class="rest-sub-name">${r.name}</div></td>
+        <td><div class="rest-cas">${r.cas}</div></td>
+        <td style="text-align:center"><select name="rest_${i}" onchange="styleRestSel(this)">${opts.map(o=>`<option>${o}</option>`).join('')}</select></td>
+        <td><input type="text" name="rest_amt_${i}" placeholder="ppm" style="width:100%"></td>
+        <td><input type="text" name="rest_reason_${i}" placeholder="reason / part" style="width:100%"></td>
+        <td style="font-size:10.5px;color:var(--amber)">—</td>`;
+    }
+    tb.appendChild(tr);
+  });
+}
+
+function styleRestSel(sel) {
+  if(sel.value==='YES'){sel.style.color='#375623';sel.style.fontWeight='700';sel.style.background='#E2EFDA';}
+  else if(sel.value==='NO'){sel.style.color='#94a3b8';sel.style.fontWeight='400';sel.style.background='';}
+  else{sel.style.color='';sel.style.fontWeight='';sel.style.background='';}
+}
+
+function filterRest(q) {
+  q=q.toLowerCase();
+  document.querySelectorAll('#restBody tr').forEach(tr => {
+    if(tr.classList.contains('rest-group-hdr')) {tr.style.display='';return;}
+    const match = !q || tr.dataset.name?.includes(q) || tr.dataset.group?.includes(q);
+    tr.style.display = match ? '' : 'none';
+  });
+}
+
+function buildAllergen() {
+  const tb = document.getElementById('allergenBody');
+  const opts=['','YES','NO'];
+  ALLERGENS.forEach((a,i) => {
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="text-align:center;font-weight:700;color:var(--navy)">${i+1}</td>
+      <td style="font-size:12px;line-height:1.4">${a}</td>
+      <td><select name="al_p_${i}" onchange="styleAlSel(this)">${opts.map(o=>`<option>${o}</option>`).join('')}</select></td>
+      <td><select name="al_l_${i}" onchange="styleAlSel(this)">${opts.map(o=>`<option>${o}</option>`).join('')}</select></td>
+      <td><select name="al_f_${i}" onchange="styleAlSel(this)">${opts.map(o=>`<option>${o}</option>`).join('')}</select></td>`;
+    tb.appendChild(tr);
+  });
+}
+
+function styleAlSel(sel) {
+  if(sel.value==='YES'){sel.style.color='#375623';sel.style.fontWeight='700';sel.style.background='#E2EFDA';}
+  else if(sel.value==='NO'){sel.style.color='#94a3b8';sel.style.fontWeight='400';sel.style.background='#f8f9fa';}
+  else{sel.style.color='';sel.style.fontWeight='';sel.style.background='';}
+}
+
+function buildReg() {
+  const tb=document.getElementById('regBody');
+  const opts=['','YES','NO','N/A'];
+  REGULATIONS.forEach((r,i) => {
+    const tr=document.createElement('tr');
+    if(r.type==='group') {
+      tr.className='reg-group-hdr';
+      tr.innerHTML=`<td colspan="4">${r.name}</td>`;
+    } else {
+      tr.innerHTML=`<td style="text-align:center;font-weight:700;color:var(--navy)">${r.no}</td>
+        <td style="font-size:11.5px;line-height:1.45">${r.name}</td>
+        <td style="text-align:center"><select name="reg_c_${r.no}" onchange="styleRegSel(this)">${opts.map(o=>`<option>${o}</option>`).join('')}</select></td>
+        <td style="text-align:center"><input type="text" name="reg_sml_${r.no}" placeholder="—" style="width:90px;text-align:center"></td>`;
+    }
+    tb.appendChild(tr);
+  });
+}
+
+function styleRegSel(sel) {
+  if(sel.value==='YES'){sel.style.color='#375623';sel.style.fontWeight='700';sel.style.background='#E2EFDA';}
+  else if(sel.value==='NO'){sel.style.color='var(--red)';sel.style.fontWeight='700';sel.style.background='var(--red-lt)';}
+  else if(sel.value==='N/A'){sel.style.color='#64748b';sel.style.fontWeight='400';sel.style.background='#f1f5f9';}
+  else{sel.style.color='';sel.style.fontWeight='';sel.style.background='';}
+}
+
+function buildApp() {
+  const tb=document.getElementById('appBody');
+  const opts=['','YES','NO'];
+  SUBSTANCES.forEach(s => {
+    const tr=document.createElement('tr');
+    tr.dataset.search=(s.name+' '+s.cas).toLowerCase();
+    tr.innerHTML=`<td>${s.no}</td>
+      <td style="font-size:11.5px;line-height:1.4">${s.name}</td>
+      <td>${s.cas}</td>
+      <td style="font-size:10.5px">${s.app}</td>
+      <td>${s.thr}</td>
+      <td><select name="app_yn_${s.no}" onchange="styleAppSel(this)">${opts.map(o=>`<option>${o}</option>`).join('')}</select></td>
+      <td><input type="number" name="app_amt_${s.no}" placeholder="0.00" min="0" step="0.001" style="width:85px"></td>`;
+    tb.appendChild(tr);
+  });
+}
+
+function styleAppSel(sel) {
+  if(sel.value==='YES'){sel.style.color='#375623';sel.style.fontWeight='700';sel.style.background='#E2EFDA';}
+  else if(sel.value==='NO'){sel.style.color='#94a3b8';sel.style.fontWeight='400';sel.style.background='';}
+  else{sel.style.color='';sel.style.fontWeight='';sel.style.background='';}
+}
+
+function filterApp(q) {
+  q=q.toLowerCase();
+  document.querySelectorAll('#appBody tr').forEach(tr => {
+    tr.style.display=(!q||tr.dataset.search?.includes(q))?'':'none';
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+// CERT LOGIC
+// ═══════════════════════════════════════════════════════════
+function onCertChange() {
+  const v=document.querySelector('input[name="certificate"]:checked')?.value;
+  document.getElementById('certDetail').style.display=(v&&v!=='1')?'block':'none';
+  [1,2,3,4].forEach(n=>document.getElementById('ropt'+n)?.classList.remove('selected'));
+  if(v) document.getElementById('ropt'+v)?.classList.add('selected');
+}
+
+// ═══════════════════════════════════════════════════════════
+// VALIDATE
+// ═══════════════════════════════════════════════════════════
+function validateTab1() {
+  const ids=['f_company','f_addr','f_contact','f_phone','f_email','f_product','f_date'];
+  let ok=true;
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el?.value.trim()){el.classList.add('err');ok=false;}
+    else el.classList.remove('err');
+  });
+  if(!ok){alert('Please fill in all required fields (marked with *) before continuing.');return false;}
+  const em=document.getElementById('f_email').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){document.getElementById('f_email').classList.add('err');alert('Please enter a valid email address.');return false;}
+  return true;
+}
+
+// ═══════════════════════════════════════════════════════════
+// SUBMIT
+// ═══════════════════════════════════════════════════════════
+function submitForm() {
+  const sn=document.getElementById('f_signame').value.trim();
+  const st=document.getElementById('f_sigtitle').value.trim();
+  const c1=document.getElementById('chk1').checked;
+  const c2=document.getElementById('chk2').checked;
+  const c3=document.getElementById('chk3').checked;
+  if(!sn||!st||!c1||!c2||!c3) {
+    document.getElementById('subError').style.display='flex';
+    document.getElementById('subErrorMsg').textContent=(!sn||!st)?'Please enter signatory name and title.':'Please check all three declaration checkboxes.';
+    return;
+  }
+  document.getElementById('subError').style.display='none';
+  const ref='AVT-2026-'+String(Math.floor(1000+Math.random()*9000));
+  document.getElementById('refNum').textContent='REF: '+ref;
+  const company=document.getElementById('f_company').value;
+  const product=document.getElementById('f_product').value;
+  const email=document.getElementById('f_email').value;
+  const certOpt=document.querySelector('input[name="certificate"]:checked')?.value||'N/A';
+  const certMap={'1':'Not included','2':'Below threshold (impurities)','3':'At/above threshold','4':'Intentionally added'};
+  const sub=encodeURIComponent(`[Supplier Survey] ${ref} — ${company} — ${product}`);
+  const body=encodeURIComponent(
+    `REFERENCE: ${ref}\n\n`+
+    `Company: ${company}\nProduct: ${product}\nEmail: ${email}\n`+
+    `Certificate Option: ${certOpt} — ${certMap[certOpt]||''}\n`+
+    `Signatory: ${sn} (${st})\nAll declarations: CONFIRMED\n\n`+
+    `--- AGC Vinythai Supplier Survey Portal 2026 ---`
+  );
+  window.location.href=`mailto:pimpattra.yung@agc.com?subject=${sub}&body=${body}`;
+  setTimeout(()=>{
+    document.getElementById('mainForm').style.display='none';
+    document.getElementById('success-screen').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  },600);
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+document.getElementById('f_date').valueAsDate=new Date();
+buildChem();
+buildInv();
+buildRest();
+buildAllergen();
+buildReg();
+buildApp();
+</script>
+</body>
+</html>
